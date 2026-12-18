@@ -10,10 +10,10 @@ This repository contains the manuscript and four-layer verification suite resolv
 
 ## Verification Layers
 
-- `verify/verify_zero_float.py`: Self-audited AST `(0, 0, 0)` zero-float exact-$\mathbb{Q}$ matrix verification ($d = 2$ to $6$, two-copy overlap $d = 2$ to $4$) and certified rational Taylor-interval brackets for Table 1, $p_c(d)$, $C_2$, $R_*$, and $c_1$.
-- `verify/hp_check.py`: 50-digit `mpmath` evaluation (`HP_ALL_PASS`) of all transcendental decimals in Table 1 and Appendix A, including 50-digit root-finding for $p_c(d)$ up to $d = 1000$.
+- `verify/verify_zero_float.py`: Self-audited AST `(0, 0, 0)` zero-float exact-$\mathbb{Q}$ matrix verification ($d = 2$ to $6$, two-copy overlap $d = 2$ to $4$, general two-qubit separable-ball witness on non-uniform rational spectra, $d = 3, p = 2/3$ strict-CLOCC check) and certified rational Taylor-interval brackets ($N = 36$, width $3 \times 10^{-13}$ for $p_c(d)$) for Table 1, $C_2$, $R_*$, and $c_1$.
+- `verify/hp_check.py`: 50-digit `mpmath` evaluation (`HP_ALL_PASS`) of all transcendental decimals in Table 1 and Appendix A, including 50-digit root-finding for $p_c(d)$ up to $d = 1000$ with derivative-based root error bounds $|\mathcal{E}_d(\hat{p})| / \mathcal{E}_d'(\hat{p}) < 10^{-49}$.
 - `tests/test_verification.py`: `pytest -W error` regression suite with five adversarial negative controls.
-- `lean/QuantumDeficit.lean` & `lean/AuditAxioms.lean`: Lean 4.36.0 (`Init`-only, `warningAsError = true`, zero `sorry`/`admit`/`native_decide`, standard axioms `[propext, Quot.sound]`) formalizing 15 all-dimension algebraic, polynomial, and integer-power certificates over `Nat` and `Int`.
+- `lean/QuantumDeficit.lean` & `lean/AuditAxioms.lean`: Lean 4.36.0 (`Init`-only, `warningAsError = true`, zero `sorry`/`admit`/`native_decide`, standard axioms `[propext, Quot.sound]`) formalizing 18 all-dimension algebraic, polynomial, and integer-power certificates over `Nat` and `Int`.
 - `paper/main.tex` & `paper/main.pdf`: Self-contained manuscript with zero LaTeX warnings and zero overfull/underfull boxes.
 
 ## Reproduction

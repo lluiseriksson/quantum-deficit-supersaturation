@@ -24,6 +24,7 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
 \newcommand{\SEP}{\mathrm{SEP}}
 \newcommand{\PPT}{\mathrm{PPT}}
 \newcommand{\CLOCC}{\mathrm{CLOCC}}
@@ -42,25 +43,25 @@
 \maketitle
 
 \begin{abstract}
-In their foundational analysis of local versus nonlocal information, Horodecki, Horodecki, Horodecki, Oppenheim, Sen(De), Sen, and Synak (Phys.\ Rev.\ A \textbf{71}, 062307 (2005)) posed two coupled problems, the first of which was reiterated as an open problem in the review of Modi, Brodutch, Cable, Paterek, and Vedral (Rev.\ Mod.\ Phys.\ \textbf{84}, 1655 (2012), Sec.\ III.A.4): (i) do there exist bipartite quantum states whose two-way quantum deficit $\Delta(\rho)$ strictly exceeds half of the quantum mutual information $I(\rho)$, and (ii) does the noise-entanglement trade-off $2 E_r(\rho) + S(\rho) \le 2\log_2 d$ hold for all states $\rho$ on $\mathbb{C}^d \otimes \mathbb{C}^d$?
-We resolve both problems unconditionally across every local dimension $d \ge 2$ in the single-copy regime, and establish exact regularized one-way super-saturation in the asymptotic regime.
-First, for every $d \ge 2$ and under both strict closed local operations with classical communication ($\CLOCC$) and noisy local operations with classical communication ($\NLOCC$, allowing arbitrary maximally mixed ancillas and subsystem discarding), we establish the exact six-way collapse $E_{R,\PPT}(\alpha_d) = E_{R,\SEP}(\alpha_d) = \Delta_{\NLOCC}(\alpha_d) = \Delta_{\CLOCC}(\alpha_d) = \Delta^{\to}(\alpha_d) = \Delta^{\emptyset}(\alpha_d) = 1$ on the antisymmetric state $\alpha_d$.
-Consequently, for every $d \ge 3$, $2 E_{R,\PPT}(\alpha_d) + S(\alpha_d) = 2 E_{R,\SEP}(\alpha_d) + S(\alpha_d) = 2\log_2 d + \log_2\frac{2(d-1)}{d} > 2\log_2 d$ and $\Delta_{\NLOCC}(\alpha_d) = 1 > \frac{1}{2} I(\alpha_d)$, with $\Delta_{\NLOCC}(\alpha_d)/I(\alpha_d) = (1 + \log_2\frac{d}{d-1})^{-1} \nearrow 1$ as $d \to \infty$; we also determine the unique critical threshold $p_c(d) = \frac{1}{2} + \frac{1+\sqrt{2}}{2d} + O(d^{-2})$ above which full-rank entangled Werner states $\rho_W(p,d)$ violate both inequalities.
-Second, we prove the sharp universal ceiling $2 E_{R,\SEP}(\rho) + S(\rho) \le \min(S(\rho_A), S(\rho_B)) + S(\rho_A) + S(\rho_B) \le 3\log_2 d$ on $\mathbb{C}^d \otimes \mathbb{C}^d$ and prove via a non-asymptotic bilinear $\varepsilon$-net and $\chi^2$ Chernoff argument that for every $d \ge 26$ there exists a $5d$-dimensional subspace state $\rho_S$ satisfying $2 E_{R,\SEP}(\rho_S) + S(\rho_S) \ge 3\log_2 d - C_2$ and $\Delta_{\NLOCC}(\rho_S) - \frac{1}{2} I(\rho_S) \ge \frac{1}{2}\log_2 d - C_2/2 \to +\infty$, where $C_2 = \log_2(48{,}828{,}125 / 38{,}416) \approx 10.311789$.
-Third, for two qubits ($d = 2$), we prove that strict multi-round $\CLOCC$ collapses to $\Delta_{\CLOCC}(\rho) = \min\{\Delta^{\to}(\rho), \Delta^{\leftarrow}(\rho)\}$ for every two-qubit state, that every non-product, non-pure two-qubit Werner state satisfies $\Delta_{\CLOCC} > \frac{1}{2} I$, that the separable symmetric Werner state $\sigma_2 = P_+^{(2)}/3$ achieves $\Delta_{\CLOCC}(\sigma_2) = 1/3 > 1 - \frac{1}{2}\log_2 3 = \frac{1}{2} I(\sigma_2)$ and uniquely maximizes $\Delta_{\CLOCC}/I$ at $R_* = (3(2-\log_2 3))^{-1} \approx 0.80314028$ over all correlated two-qubit Bell-diagonal states, and that $2 E_{R,\SEP}(\rho) + S(\rho) \le 2$ holds for all two-qubit Bell-diagonal states with equality if and only if $\rho$ is a pure Bell state or the maximally mixed state $I_4/4$.
-Fourth, in the asymptotic regime we prove exact regularized one-way super-saturation $\Delta^{\to,\infty}(\alpha_d) = 1 > \frac{1}{2} I(\alpha_d)$ for all $d \ge 3$ and $\Delta^{\to,\infty}(\sigma_d) = \frac{d-1}{d+1} > \frac{1}{2} I(\sigma_d)$ for all $d \ge 2$ (separable states), contrasted with the two-copy separable upper bound $E_{R,\SEP}^{\infty}(\alpha_d) \le \frac{1}{2} I(\alpha_d)$ and the exact identity $2 d^3 - (d+2)^2(d-1) = (d+1)(d-2)^2$ explaining why the regularized $\PPT$ check of Horodecki et al.\ masked the single-copy violation.
+Horodecki, Horodecki, Horodecki, Oppenheim, Sen(De), Sen, and Synak (Phys.\ Rev.\ A \textbf{71}, 062307 (2005)) posed two coupled problems, the first of which was highlighted as open by Modi, Brodutch, Cable, Paterek, and Vedral (Rev.\ Mod.\ Phys.\ \textbf{84}, 1655 (2012), Sec.\ III.A.4): (i) do there exist bipartite states whose two-way quantum deficit satisfies $\Delta(\rho) > \frac{1}{2} I(\rho)$, and (ii) does $2 E_{R,\SEP}(\rho) + S(\rho) \le 2\log_2 d$ hold for all states on $\mathbb{C}^d \otimes \mathbb{C}^d$?
+We resolve both single-copy problems across every local dimension $d \ge 2$ and establish exact finite-copy and regularized one-way super-saturation in the asymptotic regime.
+First, for all $d \ge 2$, the antisymmetric state $\alpha_d$ exhibits the exact six-way collapse $E_{R,\PPT}(\alpha_d) = E_{R,\SEP}(\alpha_d) = \Delta_{\NLOCC}(\alpha_d) = \Delta_{\CLOCC}(\alpha_d) = \Delta^{\to}(\alpha_d) = \Delta^{\emptyset}(\alpha_d) = 1$, which for every $d \ge 3$ refutes (ii) with excess $\log_2\frac{2(d-1)}{d} > 0$ and resolves (i) affirmatively under both $\CLOCC$ and $\NLOCC$ with $\Delta_{\NLOCC}(\alpha_d)/I(\alpha_d) = (1 + \log_2\frac{d}{d-1})^{-1} \nearrow 1$; we also locate the unique threshold $p_c(d) = \frac{1}{2} + \frac{1+\sqrt{2}}{2d} + O(d^{-3})$ above which full-rank Werner states $\rho_W(p,d)$ ($p \in (p_c(d), 1)$) violate (ii) and satisfy $E_{R,\SEP}(\rho_W) > \frac{1}{2} I(\rho_W)$.
+Second, we prove the universal bound $2 E_{R,\SEP}(\rho) + S(\rho) \le 3\log_2 d$ on $\mathbb{C}^d \otimes \mathbb{C}^d$ and show non-constructively that for every $d \ge 26$ a $5d$-dimensional subspace state $\rho_S$ achieves $2 E_{R,\SEP}(\rho_S) + S(\rho_S) \ge 3\log_2 d - C_2$ and $\Delta_{\NLOCC}(\rho_S) - \frac{1}{2} I(\rho_S) \ge \frac{1}{2}\log_2 d - C_2/2 \to +\infty$, where $C_2 = \log_2(48{,}828{,}125 / 38{,}416) \approx 10.311789$.
+Third, for $d = 2$ we prove that $2 E_{R,\SEP}(\rho) + S(\rho) \le 2$ holds for \emph{all} arbitrary two-qubit states with equality if and only if $\rho$ is maximally entangled pure or $I_4/4$, while strict multi-round $\CLOCC$ collapses to $\min\{\Delta^{\to}, \Delta^{\leftarrow}\}$, yielding $\Delta_{\CLOCC} > \frac{1}{2} I$ on every non-product, non-pure two-qubit Werner state and unique global optimality (up to local unitaries) of the separable state $\sigma_2 = P_+^{(2)}/3$ over all correlated Bell-diagonal states at $R_* = (3(2-\log_2 3))^{-1} \approx 0.80314028$.
+Fourth, for all $n \ge 1$ we prove exact weak additivity $\Delta^{\to}(\alpha_d^{\otimes n}) = n$ ($d \ge 2$) and $\Delta^{\to}(\sigma_d^{\otimes n}) = n\frac{d-1}{d+1}$ ($d \ge 2$), giving regularized one-way super-saturation for $\alpha_d$ ($d \ge 3$) and separable $\sigma_d$ ($d \ge 2$), in contrast with $\frac{1}{2} E_{R,\SEP}(\alpha_d^{\otimes 2}) \le \frac{1}{2} I(\alpha_d)$ and $2 E_{R,\PPT}^{\infty}(\alpha_d) + S(\alpha_d) \le 2\log_2 d$.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-Quantifying the division between quantum and classical correlations in bipartite mixed states is a central problem of quantum information theory.
+Quantifying the division between quantum and classical correlations in bipartite mixed states is a central problem of quantum information theory~\cite{Horodecki2005,Modi2012,Bera2018,Chitambar2019}.
+Throughout this paper, all logarithms are base $2$ unless $\ln$ is explicitly written, we use the convention $0 \log_2 0 \coloneqq 0$, and for density operators $\rho, \sigma$ we define the quantum relative entropy by $D(\rho \| \sigma) \coloneqq \Tr[\rho(\log_2 \rho - \log_2 \sigma)]$ when $\supp(\rho) \subseteq \supp(\sigma)$ and $D(\rho \| \sigma) \coloneqq +\infty$ otherwise.
 For a bipartite state $\rho_{AB}$ acting on $\mathcal{H}_A \otimes \mathcal{H}_B = \mathbb{C}^{d_A} \otimes \mathbb{C}^{d_B}$, the total correlations are measured by the quantum mutual information
 \begin{equation}
   I(\rho_{AB}) \coloneqq S(\rho_A) + S(\rho_B) - S(\rho_{AB}),
 \end{equation}
-where $S(\sigma) \coloneqq -\Tr(\sigma \log_2 \sigma)$ is the von Neumann entropy (all logarithms in this paper are base $2$ unless $\ln$ is explicitly written).
-In the thermodynamical paradigm of localizing information under closed local operations and classical communication ($\CLOCC$) developed systematically by Horodecki, Horodecki, Horodecki, Oppenheim, Sen(De), Sen, and Synak~\cite{Horodecki2005}, the total information content is $I_{\mathrm{tot}}(\rho_{AB}) \coloneqq \log_2(d_A d_B) - S(\rho_{AB})$, the locally accessible information under an operational class $\mathcal{C} \in \{\CLOCC, \NLOCC\}$ is
+where $S(\sigma) \coloneqq -\Tr(\sigma \log_2 \sigma)$ is the von Neumann entropy.
+In the thermodynamical paradigm of localizing information under closed local operations and classical communication ($\CLOCC$) developed by Horodecki, Horodecki, Horodecki, Oppenheim, Sen(De), Sen, and Synak~\cite{Horodecki2005}, the total information content is $I_{\mathrm{tot}}(\rho_{AB}) \coloneqq \log_2(d_A d_B) - S(\rho_{AB})$, the locally accessible information under an operational class $\mathcal{C} \in \{\CLOCC, \NLOCC\}$ is
 \begin{equation}
   I_{\mathcal{C}}(\rho_{AB}) \coloneqq \sup_{\Lambda \in \mathcal{C}} \Bigl[ \bigl(\log_2 d_{A'} - S(\rho'_{A'})\bigr) + \bigl(\log_2 d_{B'} - S(\rho'_{B'})\bigr) \Bigr],
   \qquad \rho'_{A'B'} = \Lambda(\rho_{AB}),
@@ -70,13 +71,20 @@ and the two-way quantum deficit is
   \Delta_{\mathcal{C}}(\rho_{AB}) \coloneqq I_{\mathrm{tot}}(\rho_{AB}) - I_{\mathcal{C}}(\rho_{AB}).
 \end{equation}
 Here $\CLOCC$ consists of finite compositions of (i) local unitary transformations $U_A \otimes U_B$ and (ii) sending a subsystem down a completely dephasing channel to the other party (leaving $d_A d_B$ fixed, so $\Delta_{\CLOCC}(\rho_{AB}) = \inf_{\Lambda \in \CLOCC} [S(\rho'_{A'}) + S(\rho'_{B'})] - S(\rho_{AB})$), whereas $\NLOCC$ enlarges $\CLOCC$ by also allowing (iii) adjoining local maximally mixed ancillas $I_m/m$ and (iv) discarding local subsystems~\cite{Horodecki2005}.
+Within $\CLOCC$, the restricted one-way and zero-way quantum deficits~\cite{Horodecki2005} are defined explicitly via rank-1 orthonormal projective dephasings $\{P_i\}$ on $\mathcal{H}_A$ and $\{Q_j\}$ on $\mathcal{H}_B$ as
+\begin{align}
+  \Delta^{\to}(\rho_{AB}) &\coloneqq \inf_{\{P_i\}} S\biggl(\sum_i (P_i \otimes I_B)\rho_{AB}(P_i \otimes I_B)\biggr) - S(\rho_{AB}), \label{eq:def-oneway} \\
+  \Delta^{\emptyset}(\rho_{AB}) &\coloneqq \inf_{\{P_i\},\{Q_j\}} S\biggl(\sum_{i,j} (P_i \otimes Q_j)\rho_{AB}(P_i \otimes Q_j)\biggr) - S(\rho_{AB}), \label{eq:def-zeroway}
+\end{align}
+with $\Delta^{\leftarrow}(\rho_{AB})$ defined symmetrically by dephasing $B$ and sending it to $A$.
+(Operationally, after Alice dephases all of $A$ and sends it to Bob, Bob applies a joint unitary on $AB$ to diagonalize the post-dephasing state, achieving local information $\log_2(d_A d_B) - S(\rho')$.)
 Defining the two-way classical deficit $\Delta_c(\rho_{AB}) \coloneqq I_{\mathcal{C}}(\rho_{AB}) - [I(\rho_A) + I(\rho_B)]$, where $I(\rho_X) = \log_2 d_X - S(\rho_X)$, yields the exact partition
 \begin{equation}
   I(\rho_{AB}) = \Delta_{\mathcal{C}}(\rho_{AB}) + \Delta_c(\rho_{AB}), \qquad 0 \le \Delta_{\mathcal{C}}(\rho_{AB}) \le I(\rho_{AB}).
 \end{equation}
 
 For every bipartite pure state $\ket{\psi}_{AB}$, the two-way quantum deficit equals the entanglement entropy $S(\rho_A)$, while $I(\ketbra{\psi}_{AB}) = 2 S(\rho_A)$, so $\Delta(\ketbra{\psi}_{AB}) = \frac{1}{2} I(\ketbra{\psi}_{AB})$ identically~\cite{Horodecki2005}.
-This led Horodecki et al.~\cite{Horodecki2005} (Section X, ``Can correlations be more quantum than classical?'', and Section XIV) to ask whether mixed states can exhibit \emph{super-saturated} quantum correlations, namely
+This led Horodecki et al.~\cite{Horodecki2005} (Section X, ``Can correlations be more quantum than classical?'', and Section XIV) to ask whether mixed states can exhibit \emph{super-saturated} quantum correlations,
 \begin{equation}
   \Delta(\rho_{AB}) \stackrel{?}{>} \frac{1}{2} I(\rho_{AB}),
   \label{eq:q-super}
@@ -86,19 +94,26 @@ and to pose the companion noise-entanglement trade-off inequality for states on 
   2 E_{R,\SEP}(\rho_{AB}) + S(\rho_{AB}) \stackrel{?}{\le} 2\log_2 d,
   \label{eq:q-michal}
 \end{equation}
-where $E_{R,\mathcal{S}}(\rho) \coloneqq \inf_{\sigma \in \mathcal{S}} D(\rho \| \sigma)$ is the relative entropy distance to $\mathcal{S} \in \{\SEP, \PPT\}$ with $D(\rho\|\sigma) \coloneqq \Tr[\rho(\log_2 \rho - \log_2 \sigma)]$.
-Because $\Delta(\rho) \ge E_{R,\SEP}(\rho)$~\cite{Horodecki2005}, any state with maximally mixed marginals violating~\eqref{eq:q-michal} automatically satisfies~\eqref{eq:q-super}.
+where $E_{R,\mathcal{S}}(\rho) \coloneqq \inf_{\sigma \in \mathcal{S}} D(\rho \| \sigma)$ is the relative entropy of entanglement with respect to $\mathcal{S} \in \{\SEP, \PPT\}$.
+Because $\Delta(\rho) \ge E_{R,\SEP}(\rho)$~\cite{Horodecki2005}, any state with maximally mixed marginals ($S(\rho_A) = S(\rho_B) = \log_2 d$) violating~\eqref{eq:q-michal} automatically satisfies~\eqref{eq:q-super}.
 In testing~\eqref{eq:q-michal}, Horodecki et al.~\cite{Horodecki2005} inspected numerical curves of Wei et al.~\cite{Wei2003} for two qubits and verified the regularized $\PPT$ variant $2 E_{R,\PPT}^{\infty}(\rho) + S(\rho) \le 2\log_2 d$ on Werner states (using Audenaert et al.~\cite{Audenaert2001}) and on maximally correlated states, leaving both~\eqref{eq:q-super} and~\eqref{eq:q-michal} open.
-While Pankowski and Synak-Radtke~\cite{Pankowski2008} constructed states whose \emph{zero-way} deficit equals the mutual information ($\Delta^{\emptyset} = I$), the two-way problem~\eqref{eq:q-super} remained open and was explicitly spotlighted in the review of Modi, Brodutch, Cable, Paterek, and Vedral~\cite{Modi2012} (Section III.A.4): ``It is an open problem whether states exist for which two-way deficit is greater than half of the mutual information: $\Delta > \frac{1}{2} I$.''
+While Pankowski and Synak-Radtke~\cite{Pankowski2008} constructed states whose \emph{zero-way} deficit equals the mutual information ($\Delta^{\emptyset} = I$), the two-way problem~\eqref{eq:q-super} remained open in the review of Modi, Brodutch, Cable, Paterek, and Vedral~\cite{Modi2012} (Section III.A.4): ``It is an open problem whether states exist for which two-way deficit is greater than half of the mutual information: $\Delta > \frac{1}{2} I$.''
+Subsequent reviews of quantum discord and quantum resource theories~\cite{Bera2018,Chitambar2019} likewise do not record a resolution of~\eqref{eq:q-super} or~\eqref{eq:q-michal}, and to the best of the author's knowledge both problems have remained unresolved in general dimension.
 
-In this paper we resolve~\eqref{eq:q-super} and~\eqref{eq:q-michal} across every local dimension $d \ge 2$:
+\paragraph{Relationship to prior work and attribution of components.}
+Our resolution builds transparently on several established results from the quantum information literature while supplying new structural theorems, sharp ceilings, complete two-qubit classifications, and finite-copy asymptotic bounds:
+(a) the single-copy relative entropy evaluation $E_{R,\SEP}(\rho_W(p,d)) = E_{R,\PPT}(\rho_W(p,d)) = 1 - h_2(p)$ ($p \in [\frac{1}{2}, 1]$) and the two-copy Werner twirling technique are due to Vollbrecht and Werner~\cite{Vollbrecht2001}, while $E_{R,\PPT}^{\infty}(\alpha_d) = \log_2\frac{d+2}{d}$ is due to Audenaert et al.~\cite{Audenaert2001};
+(b) the $\NLOCC$ monotonicity framework and Bell-diagonal one-way deficit formula appear in Horodecki et al.~\cite{Horodecki2005};
+(c) the purity identity for the antisymmetric Werner-Holevo channel $\mathcal{W}_d^-$ is due to Matsumoto and Yura~\cite{Matsumoto2004}, and the separable-state additivity of $D_{\to}^{(1)}$ and asymptotic one-way purity distillation formula are due to Devetak and Winter~\cite{DevetakWinter2004} and Devetak~\cite{Devetak2005};
+(d) the two-qubit $\PPT = \SEP$ equivalence and Hilbert-Schmidt separable ball $\Tr(\sigma^2) \le \frac{1}{3}$ go back to Peres~\cite{Peres1996}, Horodecki, Horodecki, and Horodecki~\cite{Horodecki1996}, \.{Z}yczkowski et al.~\cite{Zyczkowski1998}, and Gurvits and Barnum~\cite{Gurvits2002}.
+Our contributions are:
 \begin{itemize}
-  \item In Section~\ref{sec:nlocc} we give a self-contained proof of $\Delta_{\CLOCC}(\rho) \ge \Delta_{\NLOCC}(\rho) \ge E_{R,\SEP}(\rho) \ge E_{R,\PPT}(\rho)$ handling all four $\NLOCC$ operations directly without auxiliary assumptions on pseudo-classically correlated states.
-  \item In Section~\ref{sec:dge3} (Theorem~\ref{thm:dge3}) we establish the exact six-way collapse~\eqref{eq:six-way} on the antisymmetric state $\alpha_d$, resolving~\eqref{eq:q-super} affirmatively and refuting~\eqref{eq:q-michal} for every $d \ge 3$ under both $\CLOCC$ and $\NLOCC$, with $\Delta(\alpha_d)/I(\alpha_d) \nearrow 1$, together with the exact full-rank Werner phase threshold $p_c(d)$.
-  \item In Section~\ref{sec:ceiling} (Theorem~\ref{thm:ceiling}) we establish the universal upper bound $2 E_{R,\SEP}(\rho) + S(\rho) \le 3\log_2 d$ and prove its asymptotic sharpness up to an explicit additive constant $C_2 \approx 10.311789$ for all $d \ge 26$, yielding unbounded super-saturation $\Delta_{\NLOCC}(\rho_S) - \frac{1}{2} I(\rho_S) \ge \frac{1}{2}\log_2 d - C_2/2 \to +\infty$.
-  \item In Section~\ref{sec:d2} (Theorem~\ref{thm:d2}) we resolve $d = 2$ under strict $\CLOCC$: multi-round adaptive protocols collapse to $\min\{\Delta^{\to}, \Delta^{\leftarrow}\}$, every non-product, non-pure two-qubit Werner state satisfies $\Delta_{\CLOCC} > \frac{1}{2} I$, the separable symmetric state $\sigma_2 = P_+^{(2)}/3$ uniquely maximizes $\Delta_{\CLOCC}/I$ over all correlated two-qubit Bell-diagonal states at $R_* = (3(2-\log_2 3))^{-1} \approx 0.80314028$, and $2 E_{R,\SEP}(\rho) + S(\rho) \le 2$ holds across all two-qubit Bell-diagonal states with exact equality characterization.
-  \item In Section~\ref{sec:asymp} (Theorem~\ref{thm:asymp}) we analyze the asymptotic regime: we prove exact regularized one-way super-saturation $\Delta^{\to,\infty}(\alpha_d) = 1 > \frac{1}{2} I(\alpha_d)$ ($d \ge 3$) and $\Delta^{\to,\infty}(\sigma_d) = \frac{d-1}{d+1} > \frac{1}{2} I(\sigma_d)$ ($d \ge 2$), contrast this with the two-copy separable collapse of $E_{R,\SEP}^{\infty}(\alpha_d)$ and the exact factorization $2 d^3 - (d+2)^2(d-1) = (d+1)(d-2)^2$ behind Horodecki et al.'s regularized $\PPT$ check, and delineate the remaining open frontier for regularized two-way deficits.
-  \item Section~\ref{sec:verify} and Appendix~\ref{app:certs} document our four-layer computational and formal verification suite (exact rational arithmetic, 50-digit high-precision arithmetic, pytest adversarial tests, and Lean~4.36.0 algebraic certificates).
+  \item A short self-contained proof of $\Delta_{\CLOCC} \ge \Delta_{\NLOCC} \ge E_{R,\SEP} \ge E_{R,\PPT}$ handling all four $\NLOCC$ primitives directly (Section~\ref{sec:nlocc}, Proposition~\ref{prop:nlocc-lb}).
+  \item The exact six-way collapse~\eqref{eq:six-way} on $\alpha_d$ across all $d \ge 2$, unconditionally resolving~\eqref{eq:q-super} affirmatively and refuting~\eqref{eq:q-michal} for every $d \ge 3$ under both $\CLOCC$ and $\NLOCC$, together with the full-rank Werner phase threshold $p_c(d) = \frac{1}{2} + \frac{1+\sqrt{2}}{2d} + O(d^{-3})$ (Section~\ref{sec:dge3}, Theorem~\ref{thm:dge3}).
+  \item The universal ceiling $2 E_{R,\SEP}(\rho) + S(\rho) \le 3\log_2 d$ with asymptotically sharp leading coefficient $3$ and explicit non-asymptotic probabilistic construction for all $d \ge 26$, showing unbounded violation $\Delta_{\NLOCC}(\rho_S) - \frac{1}{2} I(\rho_S) \ge \frac{1}{2}\log_2 d - C_2/2 \to +\infty$ (Section~\ref{sec:ceiling}, Theorem~\ref{thm:ceiling}).
+  \item A complete two-qubit resolution (Section~\ref{sec:d2}, Theorem~\ref{thm:d2}): an unconditional proof of Horodecki et al.'s conjectured bound $2 E_{R,\SEP}(\rho) + S(\rho) \le 2$ for \emph{all} arbitrary two-qubit states with exact equality characterization, combined with strict-$\CLOCC$ multi-round collapse $\Delta_{\CLOCC} = \min\{\Delta^{\to}, \Delta^{\leftarrow}\}$, super-saturation across every non-product, non-pure two-qubit Werner state, and unique global optimality (up to local unitaries) of the separable symmetric state $\sigma_2 = P_+^{(2)}/3$ over all correlated Bell-diagonal states.
+  \item Exact finite-$n$ weak additivity $\Delta^{\to}(\alpha_d^{\otimes n}) = n$ and $\Delta^{\to}(\sigma_d^{\otimes n}) = n\frac{d-1}{d+1}$ directly under the projective definition~\eqref{eq:def-oneway}, yielding exact regularized one-way super-saturation for $\alpha_d$ ($d \ge 3$) and separable $\sigma_d$ ($d \ge 2$), contrasted with $\frac{1}{2} E_{R,\SEP}(\alpha_d^{\otimes 2}) \le \frac{1}{2} I(\alpha_d)$ and the exact polynomial identity behind Horodecki et al.'s regularized $\PPT$ check (Section~\ref{sec:asymp}, Theorem~\ref{thm:asymp}).
+  \item A four-layer verification suite (exact rational arithmetic, 50-digit high-precision arithmetic, pytest adversarial tests, and 18 Lean~4.36.0 algebraic certificates) documented in Section~\ref{sec:verify} and Appendix~\ref{app:certs}.
 \end{itemize}
 
 \section{Self-Contained Monotonicity Lower Bound Under NLOCC}
@@ -171,7 +186,7 @@ Define the normalized antisymmetric and symmetric states and the one-parameter W
   \sigma_d \coloneqq \frac{2}{d(d+1)} P_+^{(d)}, \qquad
   \rho_W(p, d) \coloneqq p\,\alpha_d + (1 - p)\,\sigma_d \quad (p \in [0, 1]).
 \end{equation}
-Let $\Delta^{\to}(\rho)$ and $\Delta^{\emptyset}(\rho)$ denote the single-copy one-way and zero-way quantum deficits of~\cite{Horodecki2005}.
+Notice that $\rho_W(p, d)$ has full rank $d^2$ for every $p \in (0, 1)$, whereas the endpoint $p = 1$ is the rank-$\frac{d(d-1)}{2}$ antisymmetric state $\alpha_d$.
 
 \begin{theorem}[Exact Collapse and Unconditional Resolution for All $d \ge 3$]
 \label{thm:dge3}
@@ -197,15 +212,15 @@ Consequently, for every dimension $d \ge 3$:
     \frac{\Delta_{\NLOCC}(\alpha_d)}{I(\alpha_d)} = \frac{1}{1 + \log_2\frac{d}{d-1}} \;\nearrow\; 1 \qquad (d \to \infty),
   \end{equation}
   and classical deficit $\Delta_c(\alpha_d) = \log_2\frac{d}{d-1} \searrow 0$.
-  \item For full-rank Werner states $\rho_W(p, d)$ with $p \in [\frac{1}{2}, 1]$ and $d \ge 3$, one has $E_{R,\PPT}(\rho_W(p, d)) = E_{R,\SEP}(\rho_W(p, d)) = 1 - h_2(p)$, where $h_2(p) \coloneqq -p\log_2 p - (1-p)\log_2(1-p)$, and there exists a unique critical threshold $p_c(d) \in (\frac{1}{2}, 1)$ solving
+  \item For Werner states $\rho_W(p, d)$ with $p \in [\frac{1}{2}, 1]$ and $d \ge 3$, one has $E_{R,\PPT}(\rho_W(p, d)) = E_{R,\SEP}(\rho_W(p, d)) = 1 - h_2(p)$ (cf.~\cite{Vollbrecht2001}), where $h_2(p) \coloneqq -p\log_2 p - (1-p)\log_2(1-p)$, and there exists a unique critical threshold $p_c(d) \in (\frac{1}{2}, 1)$ solving
   \begin{equation}
     1 - h_2(p) + p\log_2\frac{d-1}{d} + (1-p)\log_2\frac{d+1}{d} = 0
     \label{eq:pc-eq}
   \end{equation}
-  such that every full-rank state $\rho_W(p, d)$ with $p \in (p_c(d), 1]$ satisfies both $2 E_{R,\PPT}(\rho_W) + S(\rho_W) > 2\log_2 d$ and $\Delta_{\NLOCC}(\rho_W) \ge E_{R,\SEP}(\rho_W) > \frac{1}{2} I(\rho_W)$.
+  such that the exact set of Werner parameters $p \in [\frac{1}{2}, 1]$ violating~\eqref{eq:q-michal} (equivalently, satisfying $E_{R,\SEP}(\rho_W) > \frac{1}{2} I(\rho_W)$, which is sufficient for $\Delta_{\NLOCC}(\rho_W) > \frac{1}{2} I(\rho_W)$) consists of the full-rank interval $p \in (p_c(d), 1)$ together with the rank-$\frac{d(d-1)}{2}$ endpoint $p = 1$.
   As $d \to \infty$, the threshold satisfies
   \begin{equation}
-    p_c(d) = \frac{1}{2} + \frac{1 + \sqrt{2}}{2 d} + O(d^{-2}).
+    p_c(d) = \frac{1}{2} + \frac{1 + \sqrt{2}}{2 d} + O(d^{-3}).
     \label{eq:pc-asymp}
   \end{equation}
 \end{enumerate}
@@ -254,16 +269,27 @@ equals $2 E_{R,\SEP}(\rho_W(p, d)) - I(\rho_W(p, d))$.
 Its second derivative is $\mathcal{E}_d''(p) = \frac{1}{(\ln 2) p(1-p)} > 0$, so $\mathcal{E}_d$ is strictly convex on $[\frac{1}{2}, 1]$.
 At the endpoints, $\mathcal{E}_d(\frac{1}{2}) = \frac{1}{2}\log_2(1 - d^{-2}) < 0$ while $\mathcal{E}_d(1) = \log_2\frac{2(d-1)}{d} > 0$ for every $d \ge 3$.
 Therefore $\mathcal{E}_d$ has a unique root $p_c(d) \in (\frac{1}{2}, 1)$ and is strictly positive on $(p_c(d), 1]$.
-Setting $p = \frac{1}{2} + \delta$ with $\delta = \Theta(d^{-1})$, Taylor expansion yields
+
+To localize $p_c(d)$ and prove~\eqref{eq:pc-asymp}, set $p = \frac{1}{2} + \frac{x}{d}$ with $x \in [1, 2]$ and $d \ge 5$ (so $p \in (\frac{1}{2}, \frac{9}{10})$).
+Using the convergent power series $(\ln 2)(1 - h_2(\frac{1}{2}+\delta)) = \sum_{m=1}^{\infty} \frac{(2\delta)^{2m}}{2m(2m-1)} = 2\delta^2 + O(\delta^4)$ and $(\frac{1}{2}+\delta)\ln(1 - \frac{1}{d}) + (\frac{1}{2}-\delta)\ln(1 + \frac{1}{d}) = -\frac{1}{2 d^2} - \frac{2\delta}{d} + O(d^{-4} + |\delta| d^{-3})$ with $\delta = x/d$, we obtain uniformly on $x \in [1, 2]$:
 \begin{equation}
-  (\ln 2)\,\mathcal{E}_d\Bigl(\frac{1}{2} + \delta\Bigr) = 2\delta^2 - \frac{2\delta}{d} - \frac{1}{2d^2} + O(d^{-3}),
+  g_d(x) \coloneqq d^2 (\ln 2)\,\mathcal{E}_d\Bigl(\frac{1}{2} + \frac{x}{d}\Bigr) = Q(x) + O(d^{-2}),
+  \qquad Q(x) \coloneqq 2 x^2 - 2 x - \frac{1}{2}.
 \end{equation}
-whose unique positive root satisfies $\delta = \frac{1 + \sqrt{2}}{2d} + O(d^{-2})$, proving~\eqref{eq:pc-asymp}.
+Because $Q(1) = -\frac{1}{2} < 0$ and $Q(2) = \frac{7}{2} > 0$, for all sufficiently large $d$ we have $g_d(1) < 0 < g_d(2)$, so by uniqueness of the root $p_c(d)$ the rescaled root $x_d \coloneqq d(p_c(d) - \frac{1}{2})$ lies in $(1, 2)$.
+Let $x_* \coloneqq \frac{1 + \sqrt{2}}{2} \in (1, 2)$ be the unique positive root of $Q$.
+Since $Q(x_d) = -O(d^{-2})$ and $Q(x_d) - Q(x_*) = 2(x_d - x_*)(x_d + x_* - 1)$ with $x_d + x_* - 1 > x_* > 1$ for $x_d \in (1, 2)$, it follows that $|x_d - x_*| = O(d^{-2})$, establishing~\eqref{eq:pc-asymp}.
 \end{proof}
+
+\begin{remark}[Threshold $p_c(d)$ versus strict-$\CLOCC$ super-saturation]
+\label{rem:qutrit-clocc}
+In Theorem~\ref{thm:dge3}(3), $p_c(d)$ is the exact threshold for violating~\eqref{eq:q-michal} (equivalently, $E_{R,\SEP}(\rho_W) > \frac{1}{2} I(\rho_W)$), which guarantees $\Delta_{\NLOCC}(\rho_W) > \frac{1}{2} I(\rho_W)$ via Proposition~\ref{prop:nlocc-lb}; it is not the onset of $\Delta_{\CLOCC}(\rho_W) > \frac{1}{2} I(\rho_W)$ itself.
+Indeed, by the prime-dimension strict-$\CLOCC$ collapse noted in Remark~\ref{rem:prime-clocc} below, for a pair of qutrits ($d = 3$) at $p = \frac{2}{3} < p_c(3) \approx 0.87693768$, one has $I(\rho_W(\frac{2}{3}, 3)) = \frac{1}{3}$ and $E_{R,\SEP}(\rho_W(\frac{2}{3}, 3)) = 1 - h_2(\frac{2}{3}) \approx 0.08170417 < \frac{1}{6} = \frac{1}{2} I$, yet $\Delta_{\CLOCC}(\rho_W(\frac{2}{3}, 3)) = \Delta^{\to}(\rho_W(\frac{2}{3}, 3)) = \frac{13 - 5\log_2 5}{6} \approx 0.23172659 > \frac{1}{6}$ (certified by $5^5 = 3125 < 4096 = 2^{12}$).
+\end{remark}
 
 \begin{table}[t]
 \centering
-\caption{Antisymmetric ($\alpha_d$), full-rank Werner ($p_c(d)$), and separable symmetric ($\sigma_d$) quantities across dimensions $d \ge 2$, where $\mathrm{Exc}(\alpha_d) \coloneqq 2 E_{R,\SEP}(\alpha_d) + S(\alpha_d) - 2\log_2 d = \log_2\frac{2(d-1)}{d}$. Every displayed decimal is computed to 50 digits in \texttt{verify/hp\_check.py} and independently bracketed by certified rational intervals in \texttt{verify/verify\_zero\_float.py}.}
+\caption{Antisymmetric ($\alpha_d$), full-rank Werner ($p_c(d)$), and separable symmetric ($\sigma_d$) quantities across dimensions $d \ge 2$, where $\mathrm{Exc}(\alpha_d) \coloneqq 2 E_{R,\SEP}(\alpha_d) + S(\alpha_d) - 2\log_2 d = \log_2\frac{2(d-1)}{d}$. Every displayed decimal is certified by rational interval arithmetic in \texttt{verify/verify\_zero\_float.py} (including width-$3 \times 10^{-13}$ brackets for $p_c(d)$) and corroborated to 50 working digits in \texttt{verify/hp\_check.py}.}
 \label{tab:dims}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
@@ -282,11 +308,11 @@ $d$ & $I(\alpha_d)$ & $\Delta(\alpha_d)/I(\alpha_d)$ & $\mathrm{Exc}(\alpha_d)$ 
 \end{tabular}
 \end{table}
 
-\section{Sharp Universal Ceiling \texorpdfstring{$3\log_2 d$}{3 log2 d} and Unbounded Violation}
+\section{Universal Ceiling \texorpdfstring{$3\log_2 d$}{3 log2 d} and Unbounded Violation}
 \label{sec:ceiling}
 
 Theorem~\ref{thm:dge3} shows that $2 E_{R,\SEP}(\rho) + S(\rho)$ exceeds Horodecki et al.'s conjectured bound $2\log_2 d$ by up to $1$ bit on $\alpha_d$.
-We now determine the sharp asymptotic ceiling for $2 E_{R,\SEP}(\rho) + S(\rho)$ across all bipartite states and prove that both $2 E_{R,\SEP}(\rho) + S(\rho) - 2\log_2 d$ and $\Delta_{\NLOCC}(\rho) - \frac{1}{2} I(\rho)$ grow unboundedly as $\Theta(\log_2 d)$, saturating the universal $3\log_2 d$ bound up to an explicit additive constant.
+We now establish the universal ceiling $3\log_2 d$ with asymptotically sharp leading coefficient $3$ and prove non-constructively that both $2 E_{R,\SEP}(\rho) + S(\rho) - 2\log_2 d$ and $\Delta_{\NLOCC}(\rho) - \frac{1}{2} I(\rho)$ grow unboundedly as $\Theta(\log_2 d)$, saturating $3\log_2 d$ up to an explicit additive constant.
 
 \begin{theorem}[Universal Ceiling and Unbounded Violation]
 \label{thm:ceiling}
@@ -300,7 +326,7 @@ We now determine the sharp asymptotic ceiling for $2 E_{R,\SEP}(\rho) + S(\rho)$
     \label{eq:univ-ceil}
   \end{align}
   In particular, $2 E_{R,\SEP}(\rho_{AB}) + S(\rho_{AB}) \le 3\log_2 d$ for all states on $\mathbb{C}^d \otimes \mathbb{C}^d$.
-  \item \emph{(Non-asymptotic sharpness and unbounded super-saturation)} Let $C_2 \coloneqq \log_2\frac{48{,}828{,}125}{38{,}416} \approx 10.311789$.
+  \item \emph{(Non-asymptotic existence and unbounded super-saturation)} Let $C_2 \coloneqq \log_2\frac{48{,}828{,}125}{38{,}416} \approx 10.311789$.
   For every integer $d \ge 26$, there exists a subspace $S \subset \mathbb{C}^d \otimes \mathbb{C}^d$ of dimension $k = 5d$ such that the maximally mixed subspace state $\rho_S \coloneqq \Pi_S / (5d)$ satisfies
   \begin{align}
     E_{R,\SEP}(\rho_S) &\;\ge\; \log_2 d - \log_2\frac{15{,}625}{196}, \label{eq:subspace-Er} \\
@@ -321,7 +347,8 @@ and symmetrically $E_{R,\SEP}(\rho_{AB}) \le S(\rho_B)$, so $E_{R,\SEP}(\rho_{AB
 Moreover, $\rho_A \otimes \rho_B \in \SEP$ gives $E_{R,\SEP}(\rho_{AB}) + S(\rho_{AB}) \le D(\rho_{AB} \| \rho_A \otimes \rho_B) + S(\rho_{AB}) = S(\rho_A) + S(\rho_B)$.
 Adding the two inequalities yields~\eqref{eq:univ-ceil}.
 
-For part (2), fix $d \ge 26$, $k = 5d$, $\varepsilon = 1/5$, and $\alpha = 5$, and draw $S \subset \mathbb{C}^d \otimes \mathbb{C}^d$ uniformly from the Haar measure on the Grassmannian $\mathrm{Gr}(k, \mathbb{C}^{d^2})$ with orthogonal projector $\Pi_S$.
+For part (2), we give a non-constructive probabilistic existence proof.
+Fix $d \ge 26$, $k = 5d$, $\varepsilon = 1/5$, and $\alpha = 5$, and draw $S \subset \mathbb{C}^d \otimes \mathbb{C}^d$ uniformly from the Haar measure on the Grassmannian $\mathrm{Gr}(k, \mathbb{C}^{d^2})$ with orthogonal projector $\Pi_S$.
 We combine three elementary steps:
 \begin{enumerate}
   \item \emph{Exact Beta/$\chi^2$ Chernoff upper tail.}
@@ -377,11 +404,13 @@ and Proposition~\ref{prop:nlocc-lb} gives
 Finally, $2^{C_2} = 48{,}828{,}125 / 38{,}416 \approx 1271.036$, so $3\log_2 d - C_2 > 2\log_2 d$ for all $d \ge 1272$.
 \end{proof}
 
-\section{Two Qubits (\texorpdfstring{$d = 2$}{d = 2}): Strict CLOCC Collapse, Separable Super-Saturation, and Bell-Diagonal Extremality}
+\section{Two Qubits (\texorpdfstring{$d = 2$}{d = 2}): General \texorpdfstring{$E_r$}{Er} Trade-Off, Strict CLOCC Collapse, and Bell-Diagonal Extremality}
 \label{sec:d2}
 
 For $d = 2$, the antisymmetric state $\alpha_2$ is the pure singlet, for which $\Delta(\alpha_2) = E_{R,\SEP}(\alpha_2) = 1 = \frac{1}{2} I(\alpha_2)$ and $2 E_{R,\SEP}(\alpha_2) + S(\alpha_2) = 2$.
-Indeed, Horodecki et al.~\cite{Horodecki2005} noted from the numerical plots of Wei et al.~\cite{Wei2003} that $2 E_{R,\SEP}(\rho) + S(\rho) \le 2$ appears to hold across all two-qubit states, so $E_{R,\SEP}$ alone cannot witness $\Delta > \frac{1}{2} I$ in $d = 2$.
+Guided by the numerical curves of Wei et al.~\cite{Wei2003}, Horodecki et al.~\cite{Horodecki2005} conjectured that~\eqref{eq:q-michal} holds for all two-qubit states.
+In Theorem~\ref{thm:d2}(4) below we prove unconditionally that $2 E_{R,\SEP}(\rho) + S(\rho) \le 2$ holds for \emph{every} two-qubit state $\rho \in \mathcal{D}(\mathbb{C}^2 \otimes \mathbb{C}^2)$, with exact equality characterization.
+For any two-qubit state with maximally mixed marginals ($S(\rho_A) = S(\rho_B) = 1$, including all Bell-diagonal and Werner states), this inequality is equivalent to $E_{R,\SEP}(\rho) \le \frac{1}{2} I(\rho)$, so $E_{R,\SEP}$ cannot witness $\Delta > \frac{1}{2} I$ within that class.
 We prove nevertheless that strict two-way $\CLOCC$ super-saturation $\Delta_{\CLOCC}(\rho) > \frac{1}{2} I(\rho)$ already occurs for \emph{separable} two-qubit states, and we solve the two-qubit Bell-diagonal optimization completely.
 
 Let $\mathcal{B}_2$ denote the simplex of two-qubit Bell-diagonal states
@@ -390,9 +419,9 @@ Let $\mathcal{B}_2$ denote the simplex of two-qubit Bell-diagonal states
   p_1 \ge p_2 \ge p_3 \ge p_4 \ge 0, \qquad \sum_{i=1}^4 p_i = 1,
 \end{gather}
 with Shannon entropy $H(p) = -\sum_{i=1}^4 p_i \log_2 p_i$ and mutual information $I(\rho(p)) = 2 - H(p)$.
-Up to local unitaries, the two-qubit symmetric Werner state $\sigma_2 = P_+^{(2)}/3$ lies in $\mathcal{B}_2$ with $p = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3}, 0)$, and the two-qubit Werner family $\rho_W^{(2)}(q) \coloneqq q\ketbra{\Psi^-} + \frac{1-q}{4} I_4$ ($q \in [-\frac{1}{3}, 1]$) has eigenvalues $(\frac{1+3q}{4}, \frac{1-q}{4}, \frac{1-q}{4}, \frac{1-q}{4})$ (up to sorting).
+Up to local unitaries, the two-qubit symmetric Werner state $\sigma_2 = P_+^{(2)}/3$ lies in $\mathcal{B}_2$ with sorted spectrum $p = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3}, 0)$ (representing the four locally unitarily equivalent states $(I_4 - \ketbra{\beta_j})/3$), and the two-qubit Werner family $\rho_W^{(2)}(q) \coloneqq q\ketbra{\Psi^-} + \frac{1-q}{4} I_4$ ($q \in [-\frac{1}{3}, 1]$) has eigenvalues $(\frac{1+3q}{4}, \frac{1-q}{4}, \frac{1-q}{4}, \frac{1-q}{4})$ up to sorting.
 
-\begin{theorem}[Two-Qubit Strict-CLOCC and Bell-Diagonal Classification]
+\begin{theorem}[Complete Two-Qubit Classification: Strict-CLOCC and General $E_r$ Trade-Off]
 \label{thm:d2}
 \leavevmode
 \begin{enumerate}
@@ -413,13 +442,18 @@ Up to local unitaries, the two-qubit symmetric Werner state $\sigma_2 = P_+^{(2)
     \Delta_{\CLOCC}(\sigma_2) &= \frac{1}{3} \;>\; 1 - \frac{1}{2}\log_2 3 = \frac{1}{2} I(\sigma_2), \nonumber \\
     \frac{\Delta_{\CLOCC}(\sigma_2)}{I(\sigma_2)} &= \frac{1}{3(2 - \log_2 3)} \eqqcolon R_* \approx 0.80314028.
   \end{align}
-  \item \emph{(Unique global extremality over $\mathcal{B}_2$)} Over all correlated Bell-diagonal states $\rho(p) \in \mathcal{B}_2$ with $I(\rho(p)) > 0$,
+  \item \emph{(Unique global extremality over $\mathcal{B}_2$, up to local unitaries)} Over all correlated Bell-diagonal states $\rho(p) \in \mathcal{B}_2$ with $I(\rho(p)) > 0$,
   \begin{equation}
     \frac{\Delta_{\CLOCC}(\rho(p))}{I(\rho(p))} \;\le\; R_* = \frac{1}{3(2 - \log_2 3)},
     \label{eq:bell-max}
   \end{equation}
-  with equality if and only if $p = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3}, 0)$ (i.e., $\rho(p)$ is locally unitarily equivalent to $\sigma_2$).
-  \item \emph{(Sharp Bell-diagonal $E_r$ trade-off in $d = 2$)} Every $\rho(p) \in \mathcal{B}_2$ satisfies $2 E_{R,\SEP}(\rho(p)) + S(\rho(p)) \le 2$, with equality if and only if $\rho(p)$ is a pure Bell state ($p_1 = 1$) or the maximally mixed state $I_4/4$ ($p_1 = p_2 = p_3 = p_4 = \frac{1}{4}$).
+  with equality if and only if the sorted spectrum is $p = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3}, 0)$ (equivalently, $\rho(p)$ is locally unitarily equivalent to $\sigma_2$).
+  \item \emph{(Unconditional general two-qubit $E_r$ trade-off)} Every arbitrary two-qubit state $\rho \in \mathcal{D}(\mathbb{C}^2 \otimes \mathbb{C}^2)$ satisfies
+  \begin{equation}
+    2 E_{R,\SEP}(\rho) + S(\rho) \;\le\; 2,
+    \label{eq:d2-general-er}
+  \end{equation}
+  with equality if and only if $\rho$ is a maximally entangled pure state or the maximally mixed state $I_4/4$.
 \end{enumerate}
 \end{theorem}
 
@@ -468,7 +502,8 @@ Inequality~\eqref{eq:bell-max} is equivalent to
   \qquad s = p_1 + p_2 \in \Bigl(\frac{1}{2}, 1\Bigr],
 \end{equation}
 with equality only at $p = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3}, 0)$ (for $s = \frac{1}{2}$, only $p = (\frac{1}{4}, \frac{1}{4}, \frac{1}{4}, \frac{1}{4})$ is feasible, where $I = 0$).
-Fix $s \in (\frac{1}{2}, 1]$.
+At the degenerate endpoint $s = 1$, the slice $\mathcal{P}(1) = \{(p_1, 1 - p_1, 0, 0) : p_1 \in [\frac{1}{2}, 1]\}$ is a line segment between $p_0(1) = p_D(1) = (\frac{1}{2}, \frac{1}{2}, 0, 0)$ (where $\Delta_{\CLOCC} = 0$ and $\Phi = R_* > 0$) and $p_A(1) = p_B(1) = (1, 0, 0, 0)$ (where $\Delta_{\CLOCC}/I = \frac{1}{2} < R_*$ and $\Phi = 2 R_* - 1 > 0$), so by strict concavity of $H(p)$ we have $\Phi > 0$ throughout $\mathcal{P}(1)$.
+Now fix $s \in (\frac{1}{2}, 1)$.
 Parametrizing the slice $\mathcal{P}(s) = \{p_1 \ge p_2 \ge p_3 \ge p_4 \ge 0 : p_1 + p_2 = s,\, p_3 + p_4 = 1-s\}$ by $(p_1, p_3)$, the constraints are $p_1 \ge s/2$, $p_1 + p_3 \le s$, and $(1-s)/2 \le p_3 \le 1-s$.
 Because $c_1 > 0$ and $H(p)$ is strictly concave on $\mathcal{P}(s)$ at fixed $s$, $\Phi(p)$ attains its minimum on $\mathcal{P}(s)$ exclusively at the vertices of $\mathcal{P}(s)$:
 \begin{itemize}
@@ -476,74 +511,129 @@ Because $c_1 > 0$ and $H(p)$ is strictly concave on $\mathcal{P}(s)$ at fixed $s
   $p_0(s) = (\frac{s}{2}, \frac{s}{2}, \frac{1-s}{2}, \frac{1-s}{2})$,
   $p_B(s) = (\frac{3s-1}{2}, \frac{1-s}{2}, \frac{1-s}{2}, \frac{1-s}{2})$, and
   $p_C(s) = (\frac{s}{2}, \frac{s}{2}, \frac{s}{2}, 1 - \frac{3s}{2})$.
-  \item For $s \in (\frac{2}{3}, 1]$, $\mathcal{P}(s)$ is a trapezoid with four vertices:
+  \item For $s \in (\frac{2}{3}, 1)$, $\mathcal{P}(s)$ is a trapezoid with four vertices:
   $p_0(s)$, $p_B(s)$, $p_A(s) = (2s-1, 1-s, 1-s, 0)$, and $p_D(s) = (\frac{s}{2}, \frac{s}{2}, 1-s, 0)$.
 \end{itemize}
-We verify $\Phi > 0$ strictly at every vertex except $p_A(\frac{2}{3}) = p_C(\frac{2}{3}) = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3}, 0)$:
+We verify $\Phi > 0$ strictly at every vertex on $s \in (\frac{1}{2}, 1)$ except $p_A(\frac{2}{3}) = p_C(\frac{2}{3}) = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3}, 0)$:
 \begin{enumerate}
-  \item At $p_0(s)$, $H(p_0(s)) = 1 + h_2(s)$, so $\Phi(p_0(s)) = R_*(1 - h_2(s)) > 0$ for all $s \in (\frac{1}{2}, 1]$.
-  \item At $p_D(s)$ ($s > \frac{2}{3}$), $2s - 1 > s/2$ implies that $p_A(s)$ strictly majorizes $p_D(s)$ at the same $s$, so $H(p_D(s)) > H(p_A(s))$ and $\Phi(p_D(s)) > \Phi(p_A(s))$.
+  \item At $p_0(s)$, $H(p_0(s)) = 1 + h_2(s)$, so $\Phi(p_0(s)) = R_*(1 - h_2(s)) > 0$ for all $s \in (\frac{1}{2}, 1)$.
+  \item At $p_D(s)$ ($s \in (\frac{2}{3}, 1)$), $2s - 1 > s/2$ implies that $p_A(s)$ strictly majorizes $p_D(s)$ at the same $s$, so $H(p_D(s)) > H(p_A(s))$ and $\Phi(p_D(s)) > \Phi(p_A(s))$.
   \item Along $p_B(s)$ ($s \in (\frac{1}{2}, 1)$), direct differentiation gives
   \begin{equation}
     (\ln 2)\,\Phi_B''(s) = \frac{3(1 - c_1) s - 1}{s(1-s)(3s-1)}.
   \end{equation}
   Using $c_1 < \frac{1}{5}$ and $s > \frac{1}{2}$, the numerator satisfies $3(1 - c_1) s - 1 > 3(\frac{4}{5})(\frac{1}{2}) - 1 = \frac{1}{5} > 0$, so $\Phi_B''(s) > 0$.
-  Since $\Phi_B(\frac{1}{2}) = 0$ and $\Phi_B'(\frac{1}{2}) = 0$, we obtain $\Phi_B(s) > 0$ for all $s \in (\frac{1}{2}, 1]$.
+  Since $\Phi_B(\frac{1}{2}) = 0$ and $\Phi_B'(\frac{1}{2}) = 0$, we obtain $\Phi_B(s) > 0$ for all $s \in (\frac{1}{2}, 1)$.
   \item Along $p_A(s)$ ($s \in (\frac{2}{3}, 1)$),
   \begin{equation}
     (\ln 2)\,\Phi_A''(s) = \frac{2(1 - c_1) s - 1}{s(1-s)(2s-1)}.
   \end{equation}
   Using $c_1 < \frac{1}{5}$ and $s > \frac{2}{3}$, the numerator satisfies $2(1 - c_1) s - 1 > 2(\frac{4}{5})(\frac{2}{3}) - 1 = \frac{1}{15} > 0$, so $\Phi_A''(s) > 0$.
-  Since $\Phi_A(\frac{2}{3}) = 0$ and $\Phi_A'(\frac{2}{3}) = -h_2'(\frac{2}{3}) = 1 > 0$, we obtain $\Phi_A(s) > 0$ for all $s \in (\frac{2}{3}, 1]$.
+  Since $\Phi_A(\frac{2}{3}) = 0$ and $\Phi_A'(\frac{2}{3}) = -h_2'(\frac{2}{3}) = 1 > 0$, we obtain $\Phi_A(s) > 0$ for all $s \in (\frac{2}{3}, 1)$.
   \item Along $p_C(s)$ ($s \in (\frac{1}{2}, \frac{2}{3})$),
   \begin{equation}
     (\ln 2)\,\Phi_C''(s) = \frac{(2 - 3 c_1) - 3(1 - c_1) s}{s(1-s)(2 - 3s)}.
   \end{equation}
-  The denominator is strictly positive on $(\frac{1}{2}, \frac{2}{3})$, and the linear numerator $N_C(s) \coloneqq (2 - 3 c_1) - 3(1 - c_1) s$ has strictly negative slope $-3(1-c_1) < -\frac{12}{5}$, with $N_C(\frac{1}{2}) = \frac{1 - 3 c_1}{2} > \frac{1}{5} > 0$ and $N_C(\frac{2}{3}) = -c_1 < 0$.
+  The denominator is strictly positive on $(\frac{1}{2}, \frac{2}{3})$, and the linear numerator $N_C(s) \coloneqq (2 - 3 c_1) - 3(1 - c_1) s$ has strictly negative slope $-3(1-c_1) < -\frac{12}{5}$, with opposite endpoint signs $N_C(\frac{1}{2}) = \frac{1 - 3 c_1}{2} > \frac{1}{5} > 0$ and $N_C(\frac{2}{3}) = -c_1 < 0$.
   Thus $\Phi_C''(s)$ changes sign once on $(\frac{1}{2}, \frac{2}{3})$, from positive to negative, at $s_0 = \frac{2 - 3 c_1}{3(1 - c_1)} = \log_2(3/2) \in (\frac{1}{2}, \frac{2}{3})$ (certified by $2 \cdot 2^2 < 3^2$ and $3^3 < 2^2 \cdot 2^3$).
   Since $\Phi_C(\frac{1}{2}) = \Phi_C(\frac{2}{3}) = 0$, $\Phi_C'(\frac{1}{2}) = 0$, and $\lim_{s \to (2/3)^-} \Phi_C'(s) = -\infty$, $\Phi_C'$ increases from $0$ on $(\frac{1}{2}, s_0)$ and decreases to $-\infty$ on $(s_0, \frac{2}{3})$, changing sign once from positive to negative; hence $\Phi_C(s) > 0$ strictly for all $s \in (\frac{1}{2}, \frac{2}{3})$.
 \end{enumerate}
-This proves~\eqref{eq:bell-max} and the uniqueness of $\sigma_2$.
+This proves~\eqref{eq:bell-max} and the uniqueness of the sorted spectrum $p = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3}, 0)$.
 
 \emph{Part (4).}
-For $\rho(p) \in \mathcal{B}_2$, if $p_1 \le \frac{1}{2}$ then $\rho(p)$ is separable, so $E_{R,\SEP}(\rho(p)) = 0$ and $2 E_{R,\SEP}(\rho(p)) + S(\rho(p)) = H(p) \le 2$, with equality if and only if $p_1 = p_2 = p_3 = p_4 = \frac{1}{4}$.
-If $p_1 \in (\frac{1}{2}, 1]$, then by Vedral and Plenio~\cite{Vedral1998}, $E_{R,\SEP}(\rho(p)) = 1 - h_2(p_1)$, while $H(p) \le h_2(p_1) + (1 - p_1)\log_2 3$.
-Therefore
+Let $\rho \in \mathcal{D}(\mathbb{C}^2 \otimes \mathbb{C}^2)$ have spectral decomposition $\rho = \sum_{i=1}^4 \lambda_i \ketbra{i}$ with $\lambda_1 \ge \lambda_2 \ge \lambda_3 \ge \lambda_4 \ge 0$ and $\sum_{i=1}^4 \lambda_i = 1$.
+Consider the continuous, non-decreasing function $f(t) \coloneqq \sum_{i=1}^4 \max\{t, \frac{\sqrt{\lambda_i}}{2}\}$ on $[0, \frac{1}{4}]$.
+By Cauchy-Schwarz, $f(0) = \sum_{i=1}^4 \frac{\sqrt{\lambda_i}}{2} \le \frac{1}{2}\sqrt{4 \sum_i \lambda_i} = 1$, while $f(\frac{1}{4}) \ge 4 \cdot \frac{1}{4} = 1$.
+By the intermediate value theorem there exists $t \in [0, \frac{1}{4}]$ with $f(t) = 1$.
+Define $q_i \coloneqq \max\{t, \frac{\sqrt{\lambda_i}}{2}\}$ and the commuting density operator $\sigma \coloneqq \sum_{i=1}^4 q_i \ketbra{i}$ (noting $\supp(\rho) \subseteq \supp(\sigma)$ since $\lambda_i > 0 \implies q_i \ge \frac{\sqrt{\lambda_i}}{2} > 0$).
+
+We first prove $\Tr(\sigma^2) \le \frac{1}{3}$, with strict inequality whenever $\rho$ is mixed ($\lambda_1 < 1$):
+\begin{itemize}
+  \item \emph{Case 1: $t < \frac{1}{6}$.} Let $J \coloneqq \{i : \frac{\sqrt{\lambda_i}}{2} \le t\}$. We must have $|J| \le 3$ (else $1 = \sum_i q_i = 4t < \frac{2}{3}$). Thus
+  \begin{equation}
+    \Tr(\sigma^2) = \sum_{i \in J} t^2 + \sum_{i \notin J} \frac{\lambda_i}{4} \;\le\; 3 t^2 + \frac{1}{4}\sum_{i=1}^4 \lambda_i = 3 t^2 + \frac{1}{4} \;<\; 3\Bigl(\frac{1}{6}\Bigr)^2 + \frac{1}{4} = \frac{1}{3}.
+  \end{equation}
+  \item \emph{Case 2: $t \ge \frac{1}{6}$.} Set $u_i \coloneqq q_i - \frac{1}{6} \ge 0$, so $\sum_{i=1}^4 u_i = 1 - \frac{4}{6} = \frac{1}{3}$. Then
+  \begin{equation}
+    \Tr(\sigma^2) = \sum_{i=1}^4 \Bigl(\frac{1}{6} + u_i\Bigr)^2 = \frac{2}{9} + \sum_{i=1}^4 u_i^2 \;\le\; \frac{2}{9} + \Bigl(\sum_{i=1}^4 u_i\Bigr)^2 = \frac{1}{3}.
+    \label{eq:ball-case2}
+  \end{equation}
+  Equality in~\eqref{eq:ball-case2} holds if and only if at most one $u_i$ is nonzero, i.e., $q = (\frac{1}{2}, \frac{1}{6}, \frac{1}{6}, \frac{1}{6})$.
+  Since $t \le \frac{1}{4} < \frac{1}{2} = q_1$, this forces $q_1 = \frac{\sqrt{\lambda_1}}{2}$, hence $\lambda_1 = 1$ ($\rho$ pure).
+\end{itemize}
+Next we show that any two-qubit state $\tau$ with $\Tr(\tau^2) \le \frac{1}{3}$ is separable (recovering the maximal Hilbert-Schmidt ball of~\cite{Zyczkowski1998,Gurvits2002}): its partial transpose $\tau^{\Gamma}$ is Hermitian with $\Tr(\tau^{\Gamma}) = 1$ and $\Tr((\tau^{\Gamma})^2) = \Tr(\tau^2) \le \frac{1}{3}$.
+If $\tau^{\Gamma}$ had an eigenvalue $\mu < 0$, then Cauchy-Schwarz on the remaining three eigenvalues (whose sum is $1 - \mu$) would give
 \begin{equation}
-  2 E_{R,\SEP}(\rho(p)) + S(\rho(p)) \;\le\; g(p_1) \coloneqq 2 - h_2(p_1) + (1 - p_1)\log_2 3.
+  \Tr\bigl((\tau^{\Gamma})^2\bigr) \;\ge\; \mu^2 + \frac{(1-\mu)^2}{3} = \frac{1}{3} + \frac{4\mu^2 - 2\mu}{3} \;>\; \frac{1}{3},
+  \label{eq:ppt-ball}
 \end{equation}
-Since $g''(p_1) = \frac{1}{(\ln 2) p_1(1-p_1)} > 0$, $g$ is strictly convex on $[\frac{1}{2}, 1]$, with endpoints $g(\frac{1}{2}) = 1 + \frac{1}{2}\log_2 3 \approx 1.792481 < 2$ and $g(1) = 2$.
-Hence $g(p_1) < 2$ for all $p_1 \in (\frac{1}{2}, 1)$ and $g(1) = 2$ uniquely at pure Bell states.
+a contradiction.
+Hence $\tau^{\Gamma} \ge 0$, so $\tau \in \PPT(\mathbb{C}^2 \otimes \mathbb{C}^2) = \SEP(\mathbb{C}^2 \otimes \mathbb{C}^2)$ by the Peres-Horodecki criterion~\cite{Peres1996,Horodecki1996}.
+In particular $\sigma \in \SEP$, and because $\rho$ and $\sigma$ commute with $q_i \ge \frac{\sqrt{\lambda_i}}{2}$,
+\begin{equation}
+  E_{R,\SEP}(\rho) \;\le\; D(\rho \| \sigma) = \sum_{\lambda_i > 0} \lambda_i \log_2\frac{\lambda_i}{q_i} \;\le\; \sum_{\lambda_i > 0} \lambda_i \log_2(2\sqrt{\lambda_i}) = 1 - \frac{1}{2} S(\rho),
+\end{equation}
+establishing~\eqref{eq:d2-general-er}.
+
+Finally, for the equality cases:
+(a) if $\rho$ is pure ($\lambda_1 = 1$), then $S(\rho) = 0$ and $E_{R,\SEP}(\rho) = S(\rho_A) \le 1$~\cite{Vedral1998}, with equality if and only if $\rho$ is maximally entangled;
+(b) if $\rho = I_4/4$, then $E_{R,\SEP}(\rho) = 0$ and $S(\rho) = 2$, achieving equality;
+(c) if $\rho$ is mixed ($\lambda_1 < 1$) and $\rho \neq I_4/4$, then $\Tr(\sigma^2) < \frac{1}{3}$ strictly and $\rho \neq \sigma$ (indeed, if $\lambda_i = q_i = \max\{t, \frac{\sqrt{\lambda_i}}{2}\}$ for all $i$, then no $\lambda_i$ can exceed $\frac{1}{4}$ because $\lambda_i > \frac{1}{4}$ implies both $t \le \frac{1}{4} < \lambda_i$ and $\frac{\sqrt{\lambda_i}}{2} < \lambda_i$, forcing $\lambda_i \le \frac{1}{4}$ for all $i$ and hence $\rho = I_4/4$).
+By continuity of $\eta \mapsto \Tr(\sigma_\eta^2)$ for $\sigma_\eta \coloneqq (1 - \eta)\sigma + \eta\rho$, there exists $\eta \in (0, 1)$ with $\Tr(\sigma_\eta^2) < \frac{1}{3}$, so $\sigma_\eta \in \SEP$.
+Since $\rho \neq \sigma$, Klein's inequality gives $D(\rho \| \sigma) > 0$, and convexity of $D(\rho \| \cdot)$ yields
+\begin{equation}
+  E_{R,\SEP}(\rho) \;\le\; D(\rho \| \sigma_\eta) \;\le\; (1 - \eta) D(\rho \| \sigma) + \eta D(\rho \| \rho) = (1 - \eta) D(\rho \| \sigma) \;<\; D(\rho \| \sigma) \;\le\; 1 - \frac{1}{2} S(\rho),
+\end{equation}
+so $2 E_{R,\SEP}(\rho) + S(\rho) < 2$ strictly.
 \end{proof}
 
-\section{Asymptotic Regime: Exact Regularized One-Way Super-Saturation vs.\ Two-Copy Collapse of \texorpdfstring{$E_{R,\SEP}^{\infty}(\alpha_d)$}{E\_R,SEP\^{}infty(alpha\_d)}}
+\begin{remark}[Prime-dimension extension and two-qubit $\NLOCC$ frontier]
+\label{rem:prime-clocc}
+The proof of Theorem~\ref{thm:d2}(1) uses only that $d_A$ and $d_B$ admit no nontrivial proper tensor factorizations; hence $\Delta_{\CLOCC}(\rho_{AB}) = \min\{\Delta^{\to}(\rho_{AB}), \Delta^{\leftarrow}(\rho_{AB})\}$ holds verbatim whenever both local dimensions $d_A$ and $d_B$ are prime (yielding Remark~\ref{rem:qutrit-clocc} at $d_A = d_B = 3$).
+For $d = 2$, Theorem~\ref{thm:d2}(1) to (3) resolve super-saturation under strict $\CLOCC$; whether two-qubit super-saturation also occurs under $\NLOCC$ (where maximally mixed ancillas permit non-prime local dimensions and multi-round protocols) remains open.
+\end{remark}
+
+\section{Asymptotic Regime: Finite-Copy One-Way Super-Saturation vs.\ Two-Copy Collapse of \texorpdfstring{$E_{R,\SEP}^{\infty}(\alpha_d)$}{E\_R,SEP\^{}infty(alpha\_d)}}
 \label{sec:asymp}
 
-In the asymptotic many-copy regime, let $\Delta^{\to,\infty}(\rho) \coloneqq \lim_{n \to \infty} \frac{1}{n} \Delta^{\to}(\rho^{\otimes n})$ and $E_{R,\mathcal{S}}^{\infty}(\rho) \coloneqq \lim_{n \to \infty} \frac{1}{n} E_{R,\mathcal{S}}(\rho^{\otimes n})$ ($\mathcal{S} \in \{\SEP, \PPT\}$).
-By Devetak~\cite{Devetak2005} (Theorem~2 and Corollary), the regularized one-way quantum deficit satisfies
+In the asymptotic many-copy regime, restricting to product dephasing measurements on $A^m \otimes A^n$ gives subadditivity $\Delta^{\to}(\rho^{\otimes(m+n)}) \le \Delta^{\to}(\rho^{\otimes m}) + \Delta^{\to}(\rho^{\otimes n})$, and restricting to tensor-product separable or $\PPT$ states gives $E_{R,\mathcal{S}}(\rho^{\otimes(m+n)}) \le E_{R,\mathcal{S}}(\rho^{\otimes m}) + E_{R,\mathcal{S}}(\rho^{\otimes n})$ for $\mathcal{S} \in \{\SEP, \PPT\}$.
+By Fekete's subadditivity lemma, the regularized limits
 \begin{equation}
-  \Delta^{\to,\infty}(\rho_{AB}) = I(\rho_{AB}) - D_{\to}(\rho_{AB}),
+  \Delta^{\to,\infty}(\rho) \coloneqq \lim_{n \to \infty} \frac{1}{n} \Delta^{\to}(\rho^{\otimes n}),
   \qquad
-  D_{\to}(\rho_{AB}) = \lim_{n \to \infty} \frac{1}{n} D_{\to}^{(1)}(\rho_{AB}^{\otimes n}),
+  E_{R,\mathcal{S}}^{\infty}(\rho) \coloneqq \lim_{n \to \infty} \frac{1}{n} E_{R,\mathcal{S}}(\rho^{\otimes n})
 \end{equation}
-where $D_{\to}^{(1)}(\tau_{AB}) \coloneqq \max_{\Lambda} I(X; B)_{(\Lambda \otimes \id)(\tau)}$ maximizes the classical-quantum mutual information over all rank-1 POVMs $\Lambda$ on $A$ (matching the Henderson-Vedral classical correlation~\cite{Henderson2001} and one-way distillable common randomness~\cite{DevetakWinter2004}).
+exist for every state $\rho$.
+Let $D_{\to}^{(1)}(\tau_{AB}) \coloneqq \max_{\Lambda} I(X; B)_{(\Lambda \otimes \id)(\tau)}$ denote the Henderson-Vedral classical correlation maximized over all rank-1 POVMs $\Lambda$ on $A$~\cite{Henderson2001}, and define the one-way distillable common randomness by $D_{\to}(\rho_{AB}) \coloneqq \lim_{n \to \infty} \frac{1}{n} D_{\to}^{(1)}(\rho_{AB}^{\otimes n})$~\cite{DevetakWinter2004}.
+For any bipartite state $\rho_{AB}$ on $\mathbb{C}^d \otimes \mathbb{C}^d$ with maximally mixed Alice marginal $\rho_A = I_d/d$, every rank-1 orthonormal projective resolution $\mathcal{B} = \{P_x\}_{x=1}^{d^n}$ on $A^n$ has uniform outcome probabilities $p_x = \Tr(P_x \rho_A^{\otimes n}) = d^{-n}$ and Shannon entropy $H(\{p_x\}) = n\log_2 d = S(\rho_A^{\otimes n})$.
+Writing $\tau_{\mathcal{B}} \coloneqq \sum_x (P_x \otimes I_{B^n})\rho^{\otimes n}(P_x \otimes I_{B^n})$, it follows that $S(\tau_{\mathcal{B}}) = S(\rho_A^{\otimes n}) + S(\rho_B^{\otimes n}) - I(X; B^n)_{\tau_{\mathcal{B}}}$, and subtracting $S(\rho^{\otimes n})$ gives the exact finite-$n$ relation
+\begin{equation}
+  \Delta^{\to}(\rho^{\otimes n})
+  = n I(\rho) - \max_{\mathcal{B}\text{ ONB}} I(X; B^n)_{\tau_{\mathcal{B}}}
+  \;\ge\; n I(\rho) - D_{\to}^{(1)}(\rho^{\otimes n}),
+  \label{eq:proj-lower}
+\end{equation}
+valid directly under the projective definition~\eqref{eq:def-oneway} without appealing to asymptotic operational equivalence.
 
-\begin{theorem}[Asymptotic One-Way Deficit and Entanglement Contrast]
+\begin{theorem}[Finite-Copy and Asymptotic One-Way Deficit vs.\ Entanglement Contrast]
 \label{thm:asymp}
 \leavevmode
 \begin{enumerate}
-  \item \emph{(Exact regularized one-way deficit on $\alpha_d$, $d \ge 2$)} For every $d \ge 2$, the regularized one-way quantum deficit of $\alpha_d$ is strictly additive:
+  \item \emph{(Exact weak additivity on tensor powers of $\alpha_d$, all $d \ge 2$)} For every $d \ge 2$ and every integer $n \ge 1$, the projective one-way quantum deficit of $\alpha_d$ is weakly additive on tensor powers:
   \begin{equation}
-    \Delta^{\to,\infty}(\alpha_d) = \Delta^{\to}(\alpha_d) = 1.
+    \Delta^{\to}(\alpha_d^{\otimes n}) = n,
+    \qquad
+    \Delta^{\to,\infty}(\alpha_d) = I(\alpha_d) - D_{\to}(\alpha_d) = 1.
     \label{eq:reg-1way-alpha}
   \end{equation}
   Hence $\Delta^{\to,\infty}(\alpha_d) > \frac{1}{2} I(\alpha_d)$ for every $d \ge 3$, with $\Delta^{\to,\infty}(\alpha_d)/I(\alpha_d) = (1 + \log_2\frac{d}{d-1})^{-1} \nearrow 1$.
-  \item \emph{(Exact regularized one-way deficit on separable symmetric states $\sigma_d$, all $d \ge 2$)} For every $d \ge 2$, the separable state $\sigma_d = \frac{2}{d(d+1)} P_+^{(d)}$ satisfies
-  \begin{equation}
-    \Delta^{\to,\infty}(\sigma_d) = \frac{d-1}{d+1} \;>\; \frac{1}{2}\Bigl(1 - \log_2\frac{d+1}{d}\Bigr) = \frac{1}{2} I(\sigma_d),
+  \item \emph{(Exact weak additivity on separable symmetric states $\sigma_d$, all $d \ge 2$)} For every $d \ge 2$ and every integer $n \ge 1$, the separable state $\sigma_d = \frac{2}{d(d+1)} P_+^{(d)}$ satisfies
+  \begin{align}
+    \Delta^{\to}(\sigma_d^{\otimes n}) &= n\frac{d-1}{d+1}, \nonumber \\
+    \Delta^{\to,\infty}(\sigma_d) &= I(\sigma_d) - D_{\to}(\sigma_d) = \frac{d-1}{d+1} \;>\; \frac{1}{2}\Bigl(1 - \log_2\frac{d+1}{d}\Bigr) = \frac{1}{2} I(\sigma_d),
     \label{eq:reg-1way-sigma}
-  \end{equation}
-  with $\Delta^{\to,\infty}(\sigma_d)/I(\sigma_d) = \frac{d-1}{(d+1)(1 - \log_2((d+1)/d))} \nearrow 1$ as $d \to \infty$.
+  \end{align}
+  and $\Delta^{\to,\infty}(\sigma_d)/I(\sigma_d) = \frac{d-1}{(d+1)(1 - \log_2((d+1)/d))}$ is strictly increasing in $d \ge 2$ with limit $1$ as $d \to \infty$.
   \item \emph{(Two-copy collapse of $E_{R,\SEP}^{\infty}(\alpha_d)$ and exact regularized $\PPT$ trade-off)} For every $d \ge 2$, the two-copy separable state $\tau_2 \coloneqq \ketbra{\Phi_d}_{A_1 A_2} \otimes \ketbra{\Phi_d}_{B_1 B_2}$ yields $\Tr((P_-^{(d)} \otimes P_-^{(d)})\tau_2) = \frac{d-1}{2d}$ and
   \begin{equation}
     E_{R,\PPT}^{\infty}(\alpha_d) = \log_2\frac{d+2}{d} \;\le\; E_{R,\SEP}^{\infty}(\alpha_d) \;\le\; \frac{1}{2} E_{R,\SEP}(\alpha_d^{\otimes 2}) \;\le\; \frac{1}{2} I(\alpha_d).
@@ -560,35 +650,46 @@ where $D_{\to}^{(1)}(\tau_{AB}) \coloneqq \max_{\Lambda} I(X; B)_{(\Lambda \otim
 
 \begin{proof}
 \emph{Part (1).}
-Consider the antisymmetric Werner-Holevo channel $\mathcal{W}_d^-(X) \coloneqq \frac{1}{d-1}((\Tr X) I_d - X^T)$ on $M_d(\mathbb{C})$.
-Its Choi state is
+Consider the antisymmetric Werner-Holevo channel $\mathcal{W}_d^-(X) \coloneqq \frac{1}{d-1}((\Tr X) I_d - X^T)$ on $M_d(\mathbb{C})$ ($d \ge 2$), whose Choi state is
 \begin{equation}
   (\id_A \otimes \mathcal{W}_d^-)(\ketbra{\Phi_d}) = \frac{1}{d(d-1)}(I_{d^2} - F_d) = \alpha_d.
 \end{equation}
-For any auxiliary Hilbert space $\mathcal{K}$ and any state $\rho$ on $\mathcal{K} \otimes \mathbb{C}^d$, expanding $\rho = \sum_{i,j=0}^{d-1} \rho_{ij} \otimes \ket{i}\bra{j}$ gives the Matsumoto-Yura purity identity~\cite{Matsumoto2004} (Lemma~2):
+For any finite-dimensional auxiliary Hilbert space $\mathcal{K}$ and any state $\rho$ on $\mathcal{K} \otimes \mathbb{C}^d$, expanding $\rho = \sum_{i,j=0}^{d-1} \rho_{ij} \otimes \ket{i}\bra{j}$ gives the Matsumoto-Yura purity identity~\cite{Matsumoto2004} (Lemma~2):
 \begin{align}
   \bigl\|(\id_{\mathcal{K}} \otimes \mathcal{W}_d^-)(\rho)\bigr\|_2^2
   &= \frac{1}{(d-1)^2}\biggl(\sum_{k=0}^{d-1} \Bigl\|\sum_{i \neq k} \rho_{ii}\Bigr\|_2^2 + \sum_{i \neq j} \|\rho_{ij}\|_2^2\biggr) \nonumber \\
   &= \frac{1}{(d-1)^2}\Bigl((d-2)\|\Tr_B \rho\|_2^2 + \|\rho\|_2^2\Bigr).
+  \label{eq:my-id}
 \end{align}
-By induction on $n \ge 1$ (using $\|\Tr_B \tau\|_2^2 \le 1$ and $\|\tau\|_2^2 \le 1$ at the base step, and noting $\frac{(d-2) + 1}{(d-1)^2} = \frac{1}{d-1}$ at each step), every state $\omega$ on $(\mathbb{C}^d)^{\otimes n}$ satisfies $\|(\mathcal{W}_d^-)^{\otimes n}(\omega)\|_2^2 \le (d-1)^{-n}$~\cite{Matsumoto2004}.
-By convexity of $-\log_2$ (R\'enyi-2 lower bound $S(X) \ge -\log_2 \Tr(X^2)$), it follows that $S((\mathcal{W}_d^-)^{\otimes n}(\omega)) \ge n\log_2(d-1)$ for all states $\omega$ on $(\mathbb{C}^d)^{\otimes n}$.
-
-Now let $\Lambda_n = \{M_x\}$ be any rank-1 POVM on $A^n$ acting on $\alpha_d^{\otimes n} = (\id_{A^n} \otimes (\mathcal{W}_d^-)^{\otimes n})(\Phi_d^{\otimes n})$, where $\Phi_d \coloneqq \ketbra{\Phi_d}$.
-For each outcome $x$ with probability $p_x = d^{-n} \Tr M_x > 0$, the conditional Bob state is
+We prove by induction on $n \ge 1$ that for every auxiliary Hilbert space $\mathcal{K}$ and every state $\omega$ on $\mathcal{K} \otimes (\mathbb{C}^d)^{\otimes n}$,
 \begin{equation}
-  \rho_{B^n | x} = (\mathcal{W}_d^-)^{\otimes n}\Bigl(\frac{M_x^T}{\Tr M_x}\Bigr),
+  \bigl\|(\id_{\mathcal{K}} \otimes (\mathcal{W}_d^-)^{\otimes n})(\omega)\bigr\|_2^2 \;\le\; (d-1)^{-n}.
+  \label{eq:my-ind}
 \end{equation}
-where $\omega_x \coloneqq M_x^T / \Tr M_x$ is a valid density matrix on $(\mathbb{C}^d)^{\otimes n}$.
-Therefore $S(\rho_{B^n | x}) \ge n\log_2(d-1)$ for every $x$, so
+At $n = 1$, since $d \ge 2$ implies $d - 2 \ge 0$ and every density operator has purity at most $1$, \eqref{eq:my-id} gives $\|(\id_{\mathcal{K}} \otimes \mathcal{W}_d^-)(\omega)\|_2^2 \le \frac{(d-2) + 1}{(d-1)^2} = (d-1)^{-1}$ (note that at $d = 2$, $d - 2 = 0$ and the bound holds with equality $1$).
+For the inductive step $n - 1 \to n$ ($n \ge 2$), split $(\mathbb{C}^d)^{\otimes n} = (\mathbb{C}^d)^{\otimes(n-1)} \otimes B_n$ and set $\tau \coloneqq (\id_{\mathcal{K}} \otimes (\mathcal{W}_d^-)^{\otimes(n-1)} \otimes \id_{B_n})(\omega)$.
+Applying~\eqref{eq:my-id} on $(\mathcal{K} \otimes (\mathbb{C}^d)^{\otimes(n-1)}) \otimes B_n$ gives
+\begin{equation}
+  \bigl\|(\id_{\mathcal{K}} \otimes (\mathcal{W}_d^-)^{\otimes n})(\omega)\bigr\|_2^2
+  = \frac{(d-2)\|\Tr_{B_n} \tau\|_2^2 + \|\tau\|_2^2}{(d-1)^2}.
+\end{equation}
+Treating $\mathcal{K} \otimes B_n$ as the auxiliary space (swapping tensor factors preserves the Frobenius norm), the inductive hypothesis yields $\|\tau\|_2^2 \le (d-1)^{-(n-1)}$; simultaneously, $\Tr_{B_n} \tau = (\id_{\mathcal{K}} \otimes (\mathcal{W}_d^-)^{\otimes(n-1)})(\Tr_{B_n}\omega)$, so the inductive hypothesis applied to $\Tr_{B_n}\omega$ yields $\|\Tr_{B_n}\tau\|_2^2 \le (d-1)^{-(n-1)}$.
+Since $d - 2 \ge 0$, substituting both bounds yields $\frac{(d-2) + 1}{(d-1)^2}(d-1)^{-(n-1)} = (d-1)^{-n}$, completing the induction~\eqref{eq:my-ind} (cf.~\cite{Matsumoto2004}).
+
+Setting $\mathcal{K} = \mathbb{C}$, the R\'enyi-2 lower bound $S(X) \ge -\log_2 \Tr(X^2)$ yields $S((\mathcal{W}_d^-)^{\otimes n}(\omega)) \ge n\log_2(d-1)$ for every state $\omega$ on $(\mathbb{C}^d)^{\otimes n}$.
+With $\Phi_d \coloneqq \ketbra{\Phi_d}$, we have $\alpha_d^{\otimes n} = (\id_{A^n} \otimes (\mathcal{W}_d^-)^{\otimes n})(\Phi_d^{\otimes n})$.
+For any rank-1 POVM $\Lambda_n = \{M_x\}$ on $A^n$, each outcome $x$ with probability $p_x = d^{-n} \Tr M_x > 0$ produces the conditional Bob state $\rho_{B^n|x} = (\mathcal{W}_d^-)^{\otimes n}(M_x^T / \Tr M_x)$, whence $S(\rho_{B^n|x}) \ge n\log_2(d-1)$ and
 \begin{equation}
   D_{\to}^{(1)}(\alpha_d^{\otimes n}) = \max_{\Lambda_n} \Bigl[S(\alpha_B^{\otimes n}) - \sum_x p_x S(\rho_{B^n | x})\Bigr] \;\le\; n\log_2 d - n\log_2(d-1) = n\log_2\frac{d}{d-1}.
 \end{equation}
-Equality is attained by product computational-basis measurements on $A^n$, so $D_{\to}(\alpha_d) = \log_2\frac{d}{d-1}$.
-By Devetak's theorem~\cite{Devetak2005}, $\Delta^{\to,\infty}(\alpha_d) = I(\alpha_d) - D_{\to}(\alpha_d) = (1 + \log_2\frac{d}{d-1}) - \log_2\frac{d}{d-1} = 1$.
+By~\eqref{eq:proj-lower} and subadditivity of $\Delta^{\to}$ together with Theorem~\ref{thm:dge3} ($\Delta^{\to}(\alpha_d) = 1$), we obtain for every $n \ge 1$:
+\begin{equation}
+  n = n I(\alpha_d) - n\log_2\frac{d}{d-1} \;\le\; n I(\alpha_d) - D_{\to}^{(1)}(\alpha_d^{\otimes n}) \;\le\; \Delta^{\to}(\alpha_d^{\otimes n}) \;\le\; n \Delta^{\to}(\alpha_d) = n.
+\end{equation}
+Therefore $\Delta^{\to}(\alpha_d^{\otimes n}) = n$ for all $n \ge 1$, $D_{\to}(\alpha_d) = \log_2\frac{d}{d-1}$ (achieved by product computational-basis measurements), and $\Delta^{\to,\infty}(\alpha_d) = 1 = I(\alpha_d) - D_{\to}(\alpha_d)$ (matching Devetak's asymptotic purity-distillation deficit~\cite{Devetak2005}).
 
 \emph{Part (2).}
-Because $\sigma_d$ is separable for every $d \ge 2$~\cite{Werner1989}, Devetak and Winter's additivity theorem for separable states~\cite{DevetakWinter2004,Devetak2005} gives $D_{\to}(\sigma_d) = D_{\to}^{(1)}(\sigma_d)$.
+Because $\sigma_d$ is separable for every $d \ge 2$~\cite{Werner1989}, Devetak and Winter's additivity theorem for separable states~\cite{DevetakWinter2004} (see also~\cite{Devetak2005}) yields $D_{\to}^{(1)}(\sigma_d^{\otimes n}) = n D_{\to}^{(1)}(\sigma_d)$ for every integer $n \ge 1$.
 For any rank-1 POVM $\{M_x = w_x \ketbra{\psi_x}\}$ on $A$ ($\sum_x w_x \ketbra{\psi_x} = I_d$), choose $U_x \in \mathrm{U}(d)$ with $U_x \ket{0} = \ket{\psi_x}$.
 By $(U_x \otimes U_x)$-invariance of $\sigma_d$,
 \begin{equation}
@@ -596,14 +697,22 @@ By $(U_x \otimes U_x)$-invariance of $\sigma_d$,
 \end{equation}
 Thus every outcome $x$ yields the identical conditional entropy
 \begin{equation}
-  S(\rho_{B|x}) = -\frac{2}{d+1}\log_2\frac{2}{d+1} - \frac{d-1}{d+1}\log_2\frac{1}{d+1} = \log_2(d+1) - \frac{2}{d+1}.
+  S(\rho_{B|x}) = -\frac{2}{d+1}\log_2\frac{2}{d+1} - \frac{d-1}{d+1}\log_2\frac{1}{d+1} = \log_2(d+1) - \frac{2}{d+1},
 \end{equation}
-Hence $D_{\to}(\sigma_d) = D_{\to}^{(1)}(\sigma_d) = \log_2 d - \log_2(d+1) + \frac{2}{d+1} = \frac{2}{d+1} - \log_2\frac{d+1}{d}$.
-Since $I(\sigma_d) = 2\log_2 d - \log_2\frac{d(d+1)}{2} = 1 - \log_2\frac{d+1}{d}$, Devetak's theorem~\cite{Devetak2005} gives
+so $D_{\to}^{(1)}(\sigma_d) = \log_2 d - \log_2(d+1) + \frac{2}{d+1} = \frac{2}{d+1} - \log_2\frac{d+1}{d}$.
+Meanwhile $I(\sigma_d) = 2\log_2 d - \log_2\frac{d(d+1)}{2} = 1 - \log_2\frac{d+1}{d}$, and dephasing $A$ in the computational basis yields
 \begin{equation}
-  \Delta^{\to,\infty}(\sigma_d) = I(\sigma_d) - D_{\to}(\sigma_d) = 1 - \frac{2}{d+1} = \frac{d-1}{d+1}.
+  S(\mathcal{D}_A(\sigma_d)) - S(\sigma_d) = \log_2 d + \Bigl(\log_2(d+1) - \frac{2}{d+1}\Bigr) - \log_2\frac{d(d+1)}{2} = \frac{d-1}{d+1}.
 \end{equation}
+Combining~\eqref{eq:proj-lower} with subadditivity yields, for every $n \ge 1$,
+\begin{equation}
+  n\frac{d-1}{d+1} = n I(\sigma_d) - n D_{\to}^{(1)}(\sigma_d) \;\le\; \Delta^{\to}(\sigma_d^{\otimes n}) \;\le\; n \Delta^{\to}(\sigma_d) \;\le\; n\frac{d-1}{d+1},
+\end{equation}
+proving~\eqref{eq:reg-1way-sigma}.
 For $d \ge 3$, $\frac{d-1}{d+1} \ge \frac{1}{2} > \frac{1}{2}(1 - \log_2\frac{d+1}{d}) = \frac{1}{2} I(\sigma_d)$; for $d = 2$, $\frac{1}{3} > 1 - \frac{1}{2}\log_2 3$ holds by $2^4 < 3^3$.
+To prove strict monotonicity of the ratio, set $x_d \coloneqq \frac{d-1}{d+1} \in [\frac{1}{3}, 1)$ (strictly increasing with $x_d \nearrow 1$).
+Since $1 + x_d = \frac{2d}{d+1}$, we have $I(\sigma_d) = \log_2(1 + x_d)$ and $\Delta^{\to,\infty}(\sigma_d)/I(\sigma_d) = r(x_d)$, where $r(x) \coloneqq \frac{x}{\log_2(1+x)}$.
+Its derivative is $r'(x) = \frac{\ln 2}{\ln^2(1+x)}\bigl(\ln(1+x) - \frac{x}{1+x}\bigr)$, and $h(x) \coloneqq \ln(1+x) - \frac{x}{1+x}$ satisfies $h(0) = 0$ and $h'(x) = \frac{x}{(1+x)^2} > 0$ for $x > 0$; thus $r'(x) > 0$ on $(0, 1]$ and $r(x_d)$ increases strictly to $r(1) = 1$.
 
 \emph{Part (3).}
 Because $P_-^{(d)}$ is real and symmetric, direct expansion of $\tau_2 = \ketbra{\Phi_d}_{A_1 A_2} \otimes \ketbra{\Phi_d}_{B_1 B_2} \in \SEP(A_1 A_2 : B_1 B_2)$ gives
@@ -612,10 +721,10 @@ Because $P_-^{(d)}$ is real and symmetric, direct expansion of $\tau_2 = \ketbra
   = \frac{1}{d^2} \sum_{a_1, b_1, a_2, b_2} \bigl(\bra{a_1 b_1}P_-^{(d)}\ket{a_2 b_2}\bigr)^2
   = \frac{1}{d^2} \Tr\bigl((P_-^{(d)})^2\bigr) = \frac{d-1}{2d}.
 \end{equation}
-Twirling $\tau_2$ over $(U \otimes U)_{A_1 B_1} \otimes (V \otimes V)_{A_2 B_2}$ preserves separability across $A_1 A_2 : B_1 B_2$ and produces a separable state $\tilde{\tau}_2$ of the form $c_{00}\alpha_d^{\otimes 2} + c_{01}\alpha_d \otimes \sigma_d + c_{10}\sigma_d \otimes \alpha_d + c_{11}\sigma_d^{\otimes 2}$ with $c_{00} = \frac{d-1}{2d}$~\cite{Vollbrecht2001}.
-Since the four tensor-product projectors are mutually orthogonal,
+Twirling $\tau_2$ over $(U \otimes U)_{A_1 B_1} \otimes (V \otimes V)_{A_2 B_2}$ preserves separability across $A_1 A_2 : B_1 B_2$ and produces a separable state $\tilde{\tau}_2 = c_{00}\alpha_d^{\otimes 2} + c_{01}\alpha_d \otimes \sigma_d + c_{10}\sigma_d \otimes \alpha_d + c_{11}\sigma_d^{\otimes 2}$ with $c_{00} = \frac{d-1}{2d}$~\cite{Vollbrecht2001}.
+Since the four tensor-product projectors are mutually orthogonal, the two-copy normalized relative entropy of entanglement satisfies
 \begin{equation}
-  \frac{1}{2} E_{R,\SEP}(\alpha_d^{\otimes 2}) \;\le\; \frac{1}{2} D(\alpha_d^{\otimes 2} \| \tilde{\tau}_2) = -\frac{1}{2}\log_2\frac{d-1}{2d} = \frac{1}{2}\Bigl(1 + \log_2\frac{d}{d-1}\Bigr) = \frac{1}{2} I(\alpha_d),
+  E_{R,\SEP}^{\infty}(\alpha_d) \;\le\; \frac{1}{2} E_{R,\SEP}(\alpha_d^{\otimes 2}) \;\le\; \frac{1}{2} D(\alpha_d^{\otimes 2} \| \tilde{\tau}_2) = -\frac{1}{2}\log_2\frac{d-1}{2d} = \frac{1}{2}\Bigl(1 + \log_2\frac{d}{d-1}\Bigr) = \frac{1}{2} I(\alpha_d),
 \end{equation}
 which proves~\eqref{eq:two-copy-collapse} upon combining with Audenaert et al.'s evaluation $E_{R,\PPT}^{\infty}(\alpha_d) = \log_2\frac{d+2}{d}$~\cite{Audenaert2001}.
 Finally,
@@ -626,76 +735,109 @@ Finally,
 holds for all $d \ge 2$, with equality if and only if $d = 2$, by the exact identity~\eqref{eq:ppt-poly}.
 \end{proof}
 
-\begin{remark}[Structural Diagnosis and Remaining Asymptotic Two-Way Frontier]
-Theorem~\ref{thm:asymp}(3) pinpoints precisely why the violation of~\eqref{eq:q-michal} and~\eqref{eq:q-super} on $\alpha_d$ went undetected in~\cite{Horodecki2005}: on Werner states, the single-copy relative entropy of entanglement $E_{R,\SEP}(\alpha_d) = E_{R,\PPT}(\alpha_d) = 1$ strictly violates $2 E_r + S \le 2\log_2 d$ for every $d \ge 3$, whereas its two-copy regularization drops immediately to at most $\frac{1}{2} I(\alpha_d)$ (and $E_{R,\PPT}^{\infty}(\alpha_d) = \log_2\frac{d+2}{d}$ drops even further, while Christandl, Schuch, and Winter~\cite{Christandl2012} proved the constant lower bound $E_{R,\SEP}^{\infty}(\alpha_d) \ge \frac{1}{2}\log_2(4/3)$).
-Whether there exist bipartite states whose \emph{regularized two-way} quantum deficit $\Delta_{\CLOCC}^{\infty}(\rho)$ or regularized relative entropy of entanglement $E_{R,\SEP}^{\infty}(\rho)$ strictly exceeds $\frac{1}{2} I(\rho)$ remains an intriguing open problem in asymptotic quantum information theory.
+\begin{remark}[Mathematical Contrast and Remaining Asymptotic Two-Way Frontier]
+Theorem~\ref{thm:asymp}(3) provides a mathematical explanation for why testing the regularized $\PPT$ trade-off on Werner states in~\cite{Horodecki2005} did not detect the single-copy violation of~\eqref{eq:q-michal} and~\eqref{eq:q-super}: on $\alpha_d$, the single-copy value $E_{R,\SEP}(\alpha_d) = E_{R,\PPT}(\alpha_d) = 1$ strictly violates $2 E_r + S \le 2\log_2 d$ for every $d \ge 3$, whereas already at two copies the normalized separable bound $\frac{1}{2} E_{R,\SEP}(\alpha_d^{\otimes 2})$ drops to at most $\frac{1}{2} I(\alpha_d)$ (and $E_{R,\PPT}^{\infty}(\alpha_d) = \log_2\frac{d+2}{d}$ drops even further, while Christandl, Schuch, and Winter~\cite{Christandl2012} proved $E_{R,\SEP}^{\infty}(\alpha_d) \ge \frac{1}{2}\log_2(4/3)$).
+Whether there exist bipartite states whose \emph{regularized two-way} quantum deficit $\Delta_{\CLOCC}^{\infty}(\rho)$ or regularized relative entropy of entanglement $E_{R,\SEP}^{\infty}(\rho)$ strictly exceeds $\frac{1}{2} I(\rho)$ remains an open problem in asymptotic quantum information theory.
 \end{remark}
 
 \section{Verification Architecture and Exact Script Coverage}
 \label{sec:verify}
 
-All algebraic identities, rational brackets, matrix checks, and numerical entries in this paper are independently verified across four complementary layers (Table~\ref{tab:verify}), available in the public MIT repository accompanying this work.
-To maintain strict separation of verification scope:
+All finite-dimensional algebraic checks, certified rational brackets, numerical entries, and discrete algebraic certificates in this paper are cross-checked by four complementary software layers in the accompanying MIT repository (summarized in Table~\ref{tab:verify}), keeping a strict boundary between analytical proofs in Sections~\ref{sec:nlocc} to~\ref{sec:asymp} and computational or formal certificates:
 \begin{itemize}
-  \item \texttt{verify/verify\_zero\_float.py} passes a self-enforced AST audit verifying $(0,0,0)$ floating-point literals, float/complex calls, and floating-point library imports. It verifies exact-$\mathbb{Q}$ matrix identities for $\alpha_d$, $\sigma_d$, $F_d^{\Gamma} = d\Phi_d$, $\mathcal{D}_{AB}(\alpha_d)$, $\mathcal{W}_d^-$ Choi duality ($d = 2$ to $6$), and two-copy overlaps ($d = 2$ to $4$), together with certified rational Taylor-interval arithmetic (with $|y| \le 1/5 < 1$ and rigorous geometric remainder bounds) for all Table~\ref{tab:dims} intervals, $p_c(d)$ brackets of width $2 \times 10^{-7}$, Theorem~\ref{thm:ceiling} constants, and Theorem~\ref{thm:d2} constants.
-  \item \texttt{verify/hp\_check.py} computes all transcendental entries in Table~\ref{tab:dims} and Appendix~\ref{app:certs} to 50 decimal digits via \texttt{mpmath} (exiting with \texttt{HP\_ALL\_PASS}), including 50-digit root-finding for $p_c(d)$ at $d \in \{3, 4, 5, 6, 10, 100, 1000\}$.
-  \item \texttt{tests/test\_verification.py} runs under \texttt{pytest -W error} and includes five adversarial negative controls: exact zero excess at $d = 2$, no violation of~\eqref{eq:q-michal} for entangled Werner states below $p_c(d)$, two-copy separable suppression on $\alpha_d^{\otimes 2}$, non-violation at pure Bell and rank-2 classical Bell-diagonal states, and domain rejection in \texttt{ln\_interval}.
-  \item \texttt{lean/QuantumDeficit.lean} (Lean~4.36.0, \texttt{Init}-only, \texttt{warningAsError} enabled, with no \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide} tactics) formalizes 15 algebraic, polynomial, and integer-power lemmas over \texttt{Nat} and \texttt{Int} for Theorems~\ref{thm:dge3} to~\ref{thm:asymp}. The companion audit \texttt{lean/AuditAxioms.lean} confirms that every theorem depends only on the standard Lean kernel axioms \texttt{[propext, Quot.sound]}. Lean~4 does not formalize real logarithms, operator spectra, or Haar integration; those analytic steps are proved in the body of the paper and cross-checked by the Python layers.
+  \item \texttt{verify/verify\_zero\_float.py} passes a self-enforced AST audit verifying $(0,0,0)$ floating-point literals, float/complex calls, and floating-point library imports, together with runtime \texttt{Fraction} type assertions on all interval outputs. It verifies exact-$\mathbb{Q}$ matrix identities for $\alpha_d$, $\sigma_d$, $F_d^{\Gamma} = d\Phi_d$, $\mathcal{D}_{AB}(\alpha_d)$, $\mathcal{W}_d^-$ Choi duality ($d = 2$ to $6$), two-copy overlaps ($d = 2$ to $4$), and the two-qubit separable-ball witness and strict perturbation $\sigma_\eta$ on three non-uniform rational spectra. Using rational Taylor-interval arithmetic for $\ln$ (range reduction to $m \in [\frac{2}{3}, \frac{4}{3}]$, $|y| = |(m-1)/(m+1)| \le \frac{1}{5} < 1$, truncation at $N = 36$ odd terms with rigorous geometric remainder bound $|R_{36}| < 10^{-52}$), it certifies all Table~\ref{tab:dims} intervals, width-$3 \times 10^{-13}$ brackets for $p_c(d)$ ($d \in \{3, 4, 5, 6, 10, 100\}$) certifying all 12 printed digits in Appendix~\ref{app:certs}, the $d = 3, p = \frac{2}{3}$ strict-$\CLOCC$ check, and all Theorem~\ref{thm:ceiling} and Theorem~\ref{thm:d2} constants.
+  \item \texttt{verify/hp\_check.py} corroborates all transcendental entries in Table~\ref{tab:dims} and Appendix~\ref{app:certs} at 50 working decimal digits via \texttt{mpmath} (exiting with \texttt{HP\_ALL\_PASS}), including 50-digit root-finding for $p_c(d)$ up to $d = 1000$ with derivative-based root error bounds $|\mathcal{E}_d(\hat{p})| / \mathcal{E}_d'(\hat{p}) < 10^{-49}$.
+  \item \texttt{tests/test\_verification.py} runs under \texttt{pytest -W error} and executes full regressions of both Python verifiers plus five adversarial negative controls: exact zero excess at $d = 2$, no violation of~\eqref{eq:q-michal} for entangled Werner states below $p_c(d)$, two-copy separable suppression on $\alpha_d^{\otimes 2}$, non-violation at pure Bell and rank-2 classical Bell-diagonal states, and domain rejection in \texttt{ln\_interval}.
+  \item \texttt{lean/QuantumDeficit.lean} (Lean~4.36.0, \texttt{Init}-only, \texttt{warningAsError} enabled, with no \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}) formalizes 18 algebraic, polynomial, and integer-power theorems over \texttt{Nat} and \texttt{Int} (enumerated completely in Appendix~\ref{app:certs}). The companion audit \texttt{lean/AuditAxioms.lean} prints the axiom dependencies of all 18 theorems, confirming that every theorem depends only on the standard Lean kernel axioms \texttt{[propext, Quot.sound]}. The submitted Lean development does not formalize real logarithms, operator spectra, or Haar integration; those analytic steps are proved in Sections~\ref{sec:nlocc} to~\ref{sec:asymp}.
 \end{itemize}
 
 \begin{table}[t]
 \centering
-\caption{Exact verification coverage across the four software layers.}
+\caption{Exact verification coverage across the four accompanying software layers.}
 \label{tab:verify}
 \footnotesize
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{4.8cm} @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{4.6cm} @{}}
 \toprule
 Layer & Exact Scope Verified & Not Claimed / Delegated \\
 \midrule
-\texttt{verify/verify\_zero\_float.py} \newline (AST $(0,0,0)$, exact $\mathbb{Q}$) & Exact $\mathbb{Q}$-matrix identities ($d=2$ to $6$), two-copy overlap ($d=2$ to $4$), certified rational Taylor intervals for Table~\ref{tab:dims}, $p_c(d)$ brackets, $C_2$, $R_*$, $c_1$. & Asymptotic limits $d \to \infty$ and continuous matrix optimizations (proved analytically). \\
+\texttt{verify/verify\_zero\_float.py} \newline (AST $(0,0,0)$, exact $\mathbb{Q}$) & Exact $\mathbb{Q}$-matrix identities ($d=2$ to $6$), two-copy overlap ($d=2$ to $4$), 3 two-qubit ball-witness spectra, $d=3$ ($p=2/3$) $\CLOCC$ check, certified Taylor-interval brackets ($N=36$, width $3\times 10^{-13}$ for $p_c(d)$) for Table~\ref{tab:dims}, $C_2$, $R_*$, $c_1$. & Asymptotic limits $d \to \infty$ and continuous matrix optimizations (proved analytically). \\
 \addlinespace[3pt]
-\texttt{verify/hp\_check.py} \newline (50-digit \texttt{mpmath}) & All transcendental decimals in Table~\ref{tab:dims} and Appendix~\ref{app:certs}, 50-digit roots $p_c(d)$ up to $d = 1000$. & Symbolic/exact proofs (carried by paper, exact-$\mathbb{Q}$, and Lean). \\
+\texttt{verify/hp\_check.py} \newline (50-digit \texttt{mpmath}) & All transcendental decimals in Table~\ref{tab:dims} and Appendix~\ref{app:certs}, 50-digit roots $p_c(d)$ up to $d = 1000$ ($|\mathrm{res}|/\mathcal{E}_d' < 10^{-49}$). & Symbolic/exact proofs (carried by paper, exact-$\mathbb{Q}$, and Lean). \\
 \addlinespace[3pt]
 \texttt{tests/test\_verification.py} \newline (\texttt{pytest -W error}) & Full regression of both Python verifiers plus 5 adversarial negative controls. & Formal kernel checking (carried by Lean~4.36.0). \\
 \addlinespace[3pt]
-\texttt{lean/QuantumDeficit.lean} \newline (Lean~4.36.0, \texttt{Init}-only) & 15 theorems over \texttt{Nat}/\texttt{Int}: all-$d$ inequalities, factorization~\eqref{eq:ppt-poly}, universal rational positivity for $\Phi_A'', \Phi_B'', N_C$, integer certificates for $c_1$, $s_0$, and $e^{20} > 9 \cdot 5^5 \cdot 11^4$. Axioms $\subseteq \{\text{propext}, \text{Quot.sound}\}$. & Transcendental logs, matrix spectra, Grassmannian measure (proved analytically in Sections~\ref{sec:nlocc} to~\ref{sec:asymp}). \\
+\texttt{lean/QuantumDeficit.lean} \newline (Lean~4.36.0, \texttt{Init}-only) & 18 theorems over \texttt{Nat}/\texttt{Int}: all-$d$ inequalities, factorization~\eqref{eq:ppt-poly}, universal rational positivity of $\Phi_A''$ ($s > \frac{2}{3}$) and $\Phi_B''$ ($s > \frac{1}{2}$), opposite endpoint signs and negative slope of $N_C$, two-qubit ball purity and $\PPT$ inequalities~\eqref{eq:ball-case2} and~\eqref{eq:ppt-ball}, integer certificates for $c_1, s_0$, $5^5 < 2^{12}$, and $e^{20} > 9 \cdot 5^5 \cdot 11^4$. Axioms $\subseteq \{\text{propext}, \text{Quot.sound}\}$. & Real logarithms, matrix spectra, Grassmannian measure (proved analytically in Sections~\ref{sec:nlocc} to~\ref{sec:asymp}). \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \appendix
-\section{Self-Contained Certificate Parameters and Exact Constants}
+\section{Self-Contained Certificate Parameters, Brackets, and Lean Inventory}
 \label{app:certs}
 
-For independent auditability, Table~\ref{tab:certs} records all exact rational parameters, integer inequalities, certified rational brackets from \texttt{verify/verify\_zero\_float.py}, and 12-digit values from \texttt{verify/hp\_check.py}.
+For independent auditability, Table~\ref{tab:certs} records all exact rational parameters, integer inequalities, width-$3 \times 10^{-13}$ rational brackets certified by \texttt{verify/}\allowbreak\texttt{verify\_zero\_float.py} (using $N = 36$ Taylor terms on $|y| \le \frac{1}{5}$ with $|R_{36}| < 10^{-52}$), and 12-digit values from \texttt{verify/hp\_check.py}.
+Table~\ref{tab:lean} lists all 18 formal theorems in \texttt{lean/}\allowbreak\texttt{QuantumDeficit.lean} audited by \texttt{lean/AuditAxioms.lean}.
 
 \begin{table}[ht]
 \centering
-\caption{Exact certificate parameters and high-precision constants across Theorems~\ref{thm:dge3} to~\ref{thm:asymp}.}
+\caption{Exact certificate parameters, 13-digit rational brackets, and 12-digit constants across Theorems~\ref{thm:dge3} to~\ref{thm:asymp}.}
 \label{tab:certs}
-\small
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.9cm} >{\raggedright\arraybackslash}p{5.3cm} @{}}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.8cm} @{}}
 \toprule
 Quantity & Exact Symbolic / Integer Form & Certified Value (12 digits / bracket) \\
 \midrule
-Theorem~\ref{thm:dge3}: $p_c(3)$ & Root of~\eqref{eq:pc-eq} at $d = 3$ & $0.876937677604$ \newline $\in [0.8769376, 0.8769378]$ \\
-Theorem~\ref{thm:dge3}: $p_c(4)$ & Root of~\eqref{eq:pc-eq} at $d = 4$ & $0.791488141277$ \newline $\in [0.7914881, 0.7914883]$ \\
-Theorem~\ref{thm:dge3}: $p_c(10)$ & Root of~\eqref{eq:pc-eq} at $d = 10$ & $0.620078179894$ \newline $\in [0.6200781, 0.6200783]$ \\
-Theorem~\ref{thm:dge3}: $p_c(100)$ & Root of~\eqref{eq:pc-eq} at $d = 100$ & $0.512070439806$ \newline $\in [0.5120704, 0.5120706]$ \\
+Theorem~\ref{thm:dge3}: $p_c(3)$ & Root of~\eqref{eq:pc-eq} at $d = 3$ & $0.876937677604$ \newline $\in [0.8769376776036, 0.8769376776039]$ \\
+Theorem~\ref{thm:dge3}: $p_c(4)$ & Root of~\eqref{eq:pc-eq} at $d = 4$ & $0.791488141277$ \newline $\in [0.7914881412769, 0.7914881412772]$ \\
+Theorem~\ref{thm:dge3}: $p_c(5)$ & Root of~\eqref{eq:pc-eq} at $d = 5$ & $0.736246483206$ \newline $\in [0.7362464832061, 0.7362464832064]$ \\
+Theorem~\ref{thm:dge3}: $p_c(6)$ & Root of~\eqref{eq:pc-eq} at $d = 6$ & $0.698217495004$ \newline $\in [0.6982174950037, 0.6982174950040]$ \\
+Theorem~\ref{thm:dge3}: $p_c(10)$ & Root of~\eqref{eq:pc-eq} at $d = 10$ & $0.620078179894$ \newline $\in [0.6200781798939, 0.6200781798942]$ \\
+Theorem~\ref{thm:dge3}: $p_c(100)$ & Root of~\eqref{eq:pc-eq} at $d = 100$ & $0.512070439806$ \newline $\in [0.5120704398058, 0.5120704398061]$ \\
 Theorem~\ref{thm:dge3}: $\lim_{d\to\infty} d(p_c(d)-\frac{1}{2})$ & $(1 + \sqrt{2})/2$ & $1.207106781187$ \\
-Theorem~\ref{thm:ceiling}: net / Chernoff params & $\varepsilon = \frac{1}{5}$, $1 - 2\varepsilon - \varepsilon^2 = \frac{14}{25}$, $\alpha = 5$, $k = 5d$ ($d \ge 26$) & $5(4 - \ln 5) - 4\ln 11 = 2.361229346636 > 0$ \\
+Remark~\ref{rem:qutrit-clocc}: $\Delta_{\CLOCC}(\rho_W(\frac{2}{3},3))$ & $(13 - 5\log_2 5)/6$ ($5^5 < 2^{12}$) & $0.231726587594$ \newline $\in [0.2317265875, 0.2317265876] > \frac{1}{6}$ \\
+Theorem~\ref{thm:ceiling}: net / Chernoff & $\varepsilon = \frac{1}{5}$, $1 - 2\varepsilon - \varepsilon^2 = \frac{14}{25}$, $\alpha = 5$, $k = 5d$ ($d \ge 26$) & $5(4 - \ln 5) - 4\ln 11$ \newline $\in [2.361229346636, 2.361229346637]$ \\
 Theorem~\ref{thm:ceiling}: integer cert.\ $e^{20}$ & $27\cdot 24 < 65\cdot 10$, $143\cdot 10^5 < 27^5$, $9\cdot 5^5 \cdot 11^4 < 143^4$ & $5^5 \cdot 11^4 = 45{,}753{,}125$, \newline $143^4 = 418{,}161{,}601$ \\
-Theorem~\ref{thm:ceiling}: $C_2$ & $\log_2(48{,}828{,}125 / 38{,}416)$ & $10.311789355531$ \newline $\in [10.31178935, 10.31178936]$ \\
-Theorem~\ref{thm:ceiling}: $C_{\mathrm{gap}} = C_2/2$ & $\frac{1}{2}\log_2(48{,}828{,}125 / 38{,}416)$ & $5.155894677765$ \newline $\in [5.15589467, 5.15589468]$ \\
-Theorem~\ref{thm:d2}: $R_* = \Delta_{\CLOCC}(\sigma_2)/I(\sigma_2)$ & $1 / (3(2 - \log_2 3))$ & $0.803140279884$ \newline $\in [0.80314027, 0.80314028]$ \\
-Theorem~\ref{thm:d2}: $c_1 = 1 - R_*$ & $(5 - 3\log_2 3)/(6 - 3\log_2 3)$ \newline ($2^{19} < 3^{12}$, $3^5 < 2^8$) & $0.196859720116$ \newline $\in (1/6, 1/5)$ \\
-Theorem~\ref{thm:d2}: inflection $s_0$ & $\log_2(3/2)$ ($2\cdot 2^2 < 3^2$, $3^3 < 2^5$) & $0.584962500721 \in (1/2, 2/3)$ \\
-Theorem~\ref{thm:d2}: $g(1/2)$ & $1 + \frac{1}{2}\log_2 3$ & $1.792481250361 < 2$ \\
+Theorem~\ref{thm:ceiling}: $C_2$ & $\log_2(48{,}828{,}125 / 38{,}416)$ & $10.311789355531$ \newline $\in [10.311789355530, 10.311789355531]$ \\
+Theorem~\ref{thm:ceiling}: $C_{\mathrm{gap}} = C_2/2$ & $\frac{1}{2}\log_2(48{,}828{,}125 / 38{,}416)$ & $5.155894677765$ \newline $\in [5.155894677765, 5.155894677766]$ \\
+Theorem~\ref{thm:d2}: $R_* = \Delta_{\CLOCC}(\sigma_2)/I(\sigma_2)$ & $1 / (3(2 - \log_2 3))$ & $0.803140279884$ \newline $\in [0.803140279884, 0.803140279885]$ \\
+Theorem~\ref{thm:d2}: $c_1 = 1 - R_*$ & $(5 - 3\log_2 3)/(6 - 3\log_2 3)$ \newline ($2^{19} < 3^{12}$, $3^5 < 2^8$) & $0.196859720116$ \newline $\in [0.196859720115, 0.196859720116] \subset (\frac{1}{6}, \frac{1}{5})$ \\
+Theorem~\ref{thm:d2}: inflection $s_0$ & $\log_2(3/2)$ ($2\cdot 2^2 < 3^2$, $3^3 < 2^5$) & $0.584962500721 \in (\frac{1}{2}, \frac{2}{3})$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{thebibliography}{14}
+\begin{table}[ht]
+\centering
+\caption{Inventory of all 18 formal theorems in \texttt{lean/QuantumDeficit.lean} (Lean~4.36.0, \texttt{Init}-only, \texttt{warningAsError} enabled; audited in \texttt{lean/AuditAxioms.lean} with axioms $\subseteq \{\text{propext}, \text{Quot.sound}\}$).}
+\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{6.6cm} >{\raggedright\arraybackslash}p{8.0cm} @{}}
+\toprule
+Lean Theorem Name & Formalized Statement over \texttt{Nat} / \texttt{Int} \\
+\midrule
+\texttt{antisym\_michal\_excess\_arg\_gt\_one} & $2(d-1) > d$ for all $d \ge 3$ (Theorem~\ref{thm:dge3}(1)). \\
+\texttt{antisym\_excess\_arg\_strict\_mono} & $(d-1)(d+1) < d^2$ for all $d \ge 2$ (monotonicity in Theorem~\ref{thm:dge3}). \\
+\texttt{antisym\_dephasing\_rank\_identity} & $2 \cdot (d(d-1)/2) = d(d-1)$ for all $d \ge 2$ (Theorem~\ref{thm:dge3} proof). \\
+\texttt{reg\_ppt\_exact\_factorization} & $2 d^3 - (d+2)^2(d-1) = (d+1)(d-2)^2$ for all $d \in \mathbb{Z}$ (Eq.~\eqref{eq:ppt-poly}). \\
+\texttt{reg\_ppt\_tradeoff\_all\_d} & $(d+2)^2(d-1) \le 2 d^3$ for all $d \ge 2$ (Theorem~\ref{thm:asymp}(3)). \\
+\texttt{reg\_ppt\_tradeoff\_strict} & $(d+2)^2(d-1) < 2 d^3$ for all $d \ge 3$ (Theorem~\ref{thm:asymp}(3)). \\
+\texttt{two\_copy\_overlap\_bounds} & $(d-1) \le 2d$ and $2(d-1) < 2d$ for all $d \ge 2$ (Theorem~\ref{thm:asymp}(3)). \\
+\texttt{werner\_holevo\_purity\_algebra} & $(d-2) + 1 = d - 1$ for all $d \ge 2$ (Eq.~\eqref{eq:my-ind} inductive factor). \\
+\texttt{sym\_state\_supersat\_d\_ge\_3} & $2(d-1) \ge d + 1$ for all $d \ge 3$ (Theorem~\ref{thm:asymp}(2)). \\
+\texttt{two\_qubit\_sym\_supersat\_int} & $2^4 < 3^3$ (super-saturation of $\sigma_2$ in Theorems~\ref{thm:d2}(2) and~\ref{thm:asymp}(2)). \\
+\texttt{bell\_diag\_c1\_and\_inflection\_certs} & $2^{19} < 3^{12}$, $3^5 < 2^8$, $2 \cdot 2^2 < 3^2$, $3^3 < 2^5$ (Theorem~\ref{thm:d2}(3)). \\
+\texttt{bell\_diag\_vertexB\_num\_pos} & Universal rational positivity $3(1 - c_1) s - 1 > 0$ for $s > \frac{1}{2}$, $c_1 < \frac{1}{5}$. \\
+\texttt{bell\_diag\_vertexA\_num\_pos} & Universal rational positivity $2(1 - c_1) s - 1 > 0$ for $s > \frac{2}{3}$, $c_1 < \frac{1}{5}$. \\
+\texttt{bell\_diag\_vertexC\_sign\_change} & Opposite endpoint signs $N_C(\frac{1}{2}) > 0$, $N_C(\frac{2}{3}) < 0$ and negative slope $N_C' < 0$ for $0 < c_1 < \frac{1}{5}$. \\
+\texttt{random\_subspace\_concentration\_certs} & $27\cdot 24 < 65\cdot 10$, $143\cdot 10^5 < 27^5$, $9\cdot 5^5 \cdot 11^4 < 143^4$ (Theorem~\ref{thm:ceiling}(2)). \\
+\texttt{two\_qubit\_ball\_case2\_purity} & $\sum_{i=1}^4 u_i^2 \le (\sum_{i=1}^4 u_i)^2$ for $u_i \ge 0$ (Eq.~\eqref{eq:ball-case2}). \\
+\texttt{two\_qubit\_ppt\_negative\_eig\_contradiction} & $3 u^2 + (1-u)^2 > 1$ for all rational $u < 0$ (Eq.~\eqref{eq:ppt-ball}). \\
+\texttt{qutrit\_werner\_twothirds\_supersat} & $5^5 < 2^{12}$ (Remark~\ref{rem:qutrit-clocc}, $d=3$, $p=\frac{2}{3}$). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{20}
 
 \bibitem{Horodecki2005}
 M.~Horodecki, P.~Horodecki, R.~Horodecki, J.~Oppenheim, A.~Sen(De), U.~Sen, and B.~Synak,
@@ -707,15 +849,40 @@ K.~Modi, A.~Brodutch, H.~Cable, T.~Paterek, and V.~Vedral,
 The classical-quantum boundary for correlations: Discord and related measures,
 \textit{Rev.\ Mod.\ Phys.} \textbf{84}, 1655 (2012), arXiv:1112.6238.
 
+\bibitem{Bera2018}
+A.~Bera, T.~Das, D.~Sadhukhan, S.~S.~Roy, A.~Sen(De), and U.~Sen,
+Quantum discord and its allies: a review of recent progress,
+\textit{Rep.\ Prog.\ Phys.} \textbf{81}, 024001 (2018), arXiv:1703.10542.
+
+\bibitem{Chitambar2019}
+E.~Chitambar and G.~Gour,
+Quantum resource theories,
+\textit{Rev.\ Mod.\ Phys.} \textbf{91}, 025001 (2019), arXiv:1806.06107.
+
 \bibitem{Werner1989}
 R.~F.~Werner,
 Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model,
 \textit{Phys.\ Rev.\ A} \textbf{40}, 4277 (1989).
 
+\bibitem{Peres1996}
+A.~Peres,
+Separability criterion for density matrices,
+\textit{Phys.\ Rev.\ Lett.} \textbf{77}, 1413 (1996), arXiv:quant-ph/9604005.
+
+\bibitem{Horodecki1996}
+M.~Horodecki, P.~Horodecki, and R.~Horodecki,
+Separability of mixed states: necessary and sufficient conditions,
+\textit{Phys.\ Lett.\ A} \textbf{223}, 1 (1996), arXiv:quant-ph/9605038.
+
 \bibitem{Vedral1998}
 V.~Vedral and M.~B.~Plenio,
 Entanglement measures and purification procedures,
 \textit{Phys.\ Rev.\ A} \textbf{57}, 1619 (1998), arXiv:quant-ph/9707035.
+
+\bibitem{Zyczkowski1998}
+K.~\.{Z}yczkowski, P.~Horodecki, A.~Sanpera, and M.~Lewenstein,
+Volume of the set of separable states,
+\textit{Phys.\ Rev.\ A} \textbf{58}, 883 (1998), arXiv:quant-ph/9804024.
 
 \bibitem{Vollbrecht2001}
 K.~G.~H.~Vollbrecht and R.~F.~Werner,
@@ -731,6 +898,11 @@ Asymptotic relative entropy of entanglement,
 L.~Henderson and V.~Vedral,
 Classical, quantum and total correlations,
 \textit{J.\ Phys.\ A: Math.\ Gen.} \textbf{34}, 6899 (2001), arXiv:quant-ph/0105028.
+
+\bibitem{Gurvits2002}
+L.~Gurvits and H.~Barnum,
+Largest separable balls around the maximally mixed bipartite quantum state,
+\textit{Phys.\ Rev.\ A} \textbf{66}, 062311 (2002), arXiv:quant-ph/0204159.
 
 \bibitem{Wei2003}
 T.-C.~Wei, K.~Nemoto, P.~M.~Goldbart, P.~G.~Kwiat, W.~J.~Munro, and F.~Verstraete,

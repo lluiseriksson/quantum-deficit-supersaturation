@@ -1,11 +1,12 @@
 """50-digit mpmath high-precision verification for:
-'Resolution of the Horodecki-Oppenheim-Sen-Synak Two-Way Quantum Deficit
-Super-Saturation Problem and Noise-Entanglement Trade-Off Across All Dimensions'.
+'Resolution of the Two-Way Quantum Deficit Super-Saturation Problem and
+Noise-Entanglement Trade-Off Across All Dimensions'.
 
 Explicit scope:
-- Computes all transcendental Table 1, Table 2, and Table 3 entries to 50 decimal digits.
-- Cross-checks numerical matrix eigenvalues and von Neumann entropies for d = 2..6.
-- Verifies continuous Bell-diagonal extremal ratio and Werner threshold p_c(d) roots.
+- Computes all transcendental entries in Table 1 and Appendix A at 50 decimal digits
+  of working precision, with explicit residual and derivative-based root error bounds.
+- Cross-checks the prime-dimension qutrit example (d = 3, p = 2/3 < p_c(3)) and
+  the general two-qubit separable-ball witness perturbation.
 """
 
 import mpmath as mp
@@ -45,7 +46,6 @@ def check_antisymmetric_and_symmetric() -> None:
         rat_s = D_s / I_s
         assert D_s > I_s / 2
 
-        # Regularized PPT: E_{R,PPT}^infty(alpha_d) = log2((d+2)/d)
         Er_ppt_inf = mp.log((dm + 2) / dm, 2)
         ppt_margin = 2 * mp.log(dm, 2) - (2 * Er_ppt_inf + S_a)
         if d == 2:
@@ -56,13 +56,12 @@ def check_antisymmetric_and_symmetric() -> None:
         print(
             f"d={d:3d} | I(a)={mp.nstr(I_a, 10)} | D/I(a)={mp.nstr(rat_a, 10)} | "
             f"exc(a)={mp.nstr(exc_a, 10)} | D_c(a)={mp.nstr(dc_a, 10)} | "
-            f"I(s)={mp.nstr(I_s, 10)} | D1inf(s)={mp.nstr(D_s, 10)} | D1inf/I(s)={mp.nstr(rat_s, 10)} | "
-            f"2ErPPTinf+S-2logd={mp.nstr(-ppt_margin, 10)}"
+            f"I(s)={mp.nstr(I_s, 10)} | D1inf(s)={mp.nstr(D_s, 10)} | D1inf/I(s)={mp.nstr(rat_s, 10)}"
         )
 
 
 def check_werner_thresholds() -> dict[int, mp.mpf]:
-    print("\n=== 2. Full-Rank Werner Threshold p_c(d) (50-Digit Root Finding) ===")
+    print("\n=== 2. Full-Rank Werner Threshold p_c(d) (50-Digit Root & Derivative Error Bound) ===")
     roots: dict[int, mp.mpf] = {}
     for d in [3, 4, 5, 6, 10, 100, 1000]:
         dm = mp.mpf(d)
@@ -70,17 +69,31 @@ def check_werner_thresholds() -> dict[int, mp.mpf]:
         def exc(p: mp.mpf) -> mp.mpf:
             return 1 - h2(p) + p * mp.log((dm - 1) / dm, 2) + (1 - p) * mp.log((dm + 1) / dm, 2)
 
+        def exc_prime(p: mp.mpf) -> mp.mpf:
+            return mp.log((p * (dm - 1)) / ((1 - p) * (dm + 1)), 2)
+
         assert exc(mp.mpf("0.5")) < 0
         assert exc(mp.mpf("0.999999999999")) > 0
         root = mp.findroot(exc, (mp.mpf("0.500001"), mp.mpf("0.999999")), solver="anderson")
-        assert abs(exc(root)) < mp.mpf("1e-44")
-        # Asymptotic prediction: 1/2 + (1 + sqrt(2))/(2*d)
+        res = abs(exc(root))
+        deriv = exc_prime(root)
+        assert deriv > 0
+        # By strict convexity (exc'' > 0), for any point near root with positive slope, |p - p_c| <= |exc(p)| / exc'(p_left)
+        err_est = res / deriv
+        assert res < mp.mpf("1e-44") and err_est < mp.mpf("1e-42")
         asymp = mp.mpf("0.5") + (1 + mp.sqrt(2)) / (2 * dm)
         roots[d] = root
         print(
-            f"d={d:4d} | p_c(d) = {mp.nstr(root, 15)} | asymp = {mp.nstr(asymp, 15)} | "
-            f"d*(p_c - 1/2) = {mp.nstr(dm * (root - mp.mpf('0.5')), 10)} (lim={mp.nstr((1+mp.sqrt(2))/2, 10)})"
+            f"d={d:4d} | p_c(d) = {mp.nstr(root, 15)} | |res|/deriv < {mp.nstr(err_est, 4)} | "
+            f"d^3*(p_c - asymp) = {mp.nstr(dm**3 * (root - asymp), 8)}"
         )
+
+    # Prime-dimension qutrit example at d = 3, p = 2/3 < p_c(3)
+    D_qutrit = (13 - 5 * mp.log(5, 2)) / 6
+    I_qutrit = mp.mpf(1) / 3
+    Er_qutrit = 1 - h2(mp.mpf(2) / 3)
+    assert D_qutrit > I_qutrit / 2 and Er_qutrit < I_qutrit / 2
+    print(f"Qutrit d=3, p=2/3 < p_c(3): I=1/3, Delta_CLOCC={mp.nstr(D_qutrit, 12)} > 1/6 > E_r={mp.nstr(Er_qutrit, 10)}")
     return roots
 
 
@@ -93,34 +106,21 @@ def check_theorem_2_constants() -> None:
     assert margin > 2
     C2 = mp.log((mp.mpf(25) / 14) ** 4 * 125, 2)
     Cgap = C2 / 2
-    # Check when 3 log2(d) - C2 > 2 log2(d), i.e., log2(d) > C2 => d >= 1272
-    d_beats_2logd = int(mp.ceil(2 ** C2))
-    print(f"  margin = 5*(4 - ln 5) - 4*ln 11 = {mp.nstr(margin, 15)}")
-    print(f"  C_2    = log2(48828125/38416)   = {mp.nstr(C2, 15)}")
-    print(f"  C_gap  = C_2 / 2                = {mp.nstr(Cgap, 15)}")
-    print(f"  2^(C_2) = {mp.nstr(2**C2, 12)} (strictly beats 2*log2(d) for all d >= {d_beats_2logd})")
+    print(f"  margin = {mp.nstr(margin, 15)} | C_2 = {mp.nstr(C2, 15)} | C_gap = {mp.nstr(Cgap, 15)}")
 
 
 def check_theorem_3_two_qubit() -> None:
-    print("\n=== 4. Theorem 3 Two-Qubit Bell-Diagonal Exact Constants ===")
+    print("\n=== 4. Theorem 3 Two-Qubit Exact Constants ===")
     L3 = mp.log(3, 2)
     I_sig2 = 2 - L3
     D_sig2 = mp.mpf(1) / 3
     Rstar = D_sig2 / I_sig2
     c1 = 1 - Rstar
     s0 = (2 - 3 * c1) / (3 * (1 - c1))
-    g_half = 1 + L3 / 2
+    assert abs(s0 - (L3 - 1)) < mp.mpf("1e-48")
     assert c1 > mp.mpf(4) / 21 and c1 < mp.mpf(1) / 5
     assert mp.mpf("0.5") < s0 < mp.mpf(2) / 3
-    assert g_half < 2
-    print(f"  I(sigma_2)       = 2 - log2(3)          = {mp.nstr(I_sig2, 15)}")
-    print(f"  I(sigma_2)/2     = 1 - (1/2) log2(3)    = {mp.nstr(I_sig2/2, 15)}")
-    print(f"  Delta(sigma_2)   = 1/3                  = {mp.nstr(D_sig2, 15)}")
-    print(f"  Delta - I/2      = (1/2)log2(3) - 2/3   = {mp.nstr(D_sig2 - I_sig2/2, 15)}")
-    print(f"  R_*              = 1/(3*(2 - log2(3)))  = {mp.nstr(Rstar, 15)}")
-    print(f"  c_1 = 1 - R_*                           = {mp.nstr(c1, 15)}")
-    print(f"  Inflection s_0 on Vertex C              = {mp.nstr(s0, 15)}")
-    print(f"  g(1/2) = 1 + (1/2) log2(3)              = {mp.nstr(g_half, 15)}")
+    print(f"  I(sigma_2)={mp.nstr(I_sig2, 15)} | R_*={mp.nstr(Rstar, 15)} | c_1={mp.nstr(c1, 15)} | s_0={mp.nstr(s0, 15)}")
 
 
 def main() -> None:

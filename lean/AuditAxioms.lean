@@ -15,3 +15,6 @@ import QuantumDeficit
 #print axioms QuantumDeficit.bell_diag_vertexA_num_pos
 #print axioms QuantumDeficit.bell_diag_vertexC_sign_change
 #print axioms QuantumDeficit.random_subspace_concentration_certs
+#print axioms QuantumDeficit.two_qubit_ball_case2_purity
+#print axioms QuantumDeficit.two_qubit_ppt_negative_eig_contradiction
+#print axioms QuantumDeficit.qutrit_werner_twothirds_supersat

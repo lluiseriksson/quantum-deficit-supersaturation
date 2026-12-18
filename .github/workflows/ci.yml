@@ -47,7 +47,7 @@ jobs:
           ax = open("axioms.txt", encoding="utf-8").read()
           assert "Classical.choice" not in ax, "Unexpected Classical.choice"
           assert "sorryAx" not in ax, "Unexpected sorryAx"
-          assert ax.count("depends on axioms: [propext, Quot.sound]") == 15, f"Unexpected axiom lines:\n{ax}"
+          assert ax.count("depends on axioms: [propext, Quot.sound]") == 18, f"Unexpected axiom lines:\n{ax}"
           print("LEAN_AUDIT_PASS")
           PYEOF
 

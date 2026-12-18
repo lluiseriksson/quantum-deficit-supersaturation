@@ -191,4 +191,57 @@ theorem random_subspace_concentration_certs :
     (25 : Int) - 2 * 5 - 1 = 14 :=
   ⟨by omega, by omega, by omega, by omega⟩
 
+
+/-- Theorem 3(4) (general two-qubit separable-ball witness, Case 2):
+    for all non-negative integers u1, u2, u3, u4, sum of squares <= square of sum. -/
+theorem two_qubit_ball_case2_purity (u1 u2 u3 u4 : Int)
+    (h1 : 0 <= u1) (h2 : 0 <= u2) (h3 : 0 <= u3) (h4 : 0 <= u4) :
+    u1 * u1 + u2 * u2 + u3 * u3 + u4 * u4 <=
+      (u1 + u2 + u3 + u4) * (u1 + u2 + u3 + u4) := by
+  have p12 : 0 <= u1 * u2 := Int.mul_nonneg h1 h2
+  have p13 : 0 <= u1 * u3 := Int.mul_nonneg h1 h3
+  have p14 : 0 <= u1 * u4 := Int.mul_nonneg h1 h4
+  have p23 : 0 <= u2 * u3 := Int.mul_nonneg h2 h3
+  have p24 : 0 <= u2 * u4 := Int.mul_nonneg h2 h4
+  have p34 : 0 <= u3 * u4 := Int.mul_nonneg h3 h4
+  have hexp : (u1 + u2 + u3 + u4) * (u1 + u2 + u3 + u4) =
+      u1 * u1 + u2 * u2 + u3 * u3 + u4 * u4 +
+      2 * (u1 * u2) + 2 * (u1 * u3) + 2 * (u1 * u4) +
+      2 * (u2 * u3) + 2 * (u2 * u4) + 2 * (u3 * u4) := by
+    simp only [Int.add_mul, Int.mul_add]
+    have c21 : u2 * u1 = u1 * u2 := Int.mul_comm u2 u1
+    have c31 : u3 * u1 = u1 * u3 := Int.mul_comm u3 u1
+    have c41 : u4 * u1 = u1 * u4 := Int.mul_comm u4 u1
+    have c32 : u3 * u2 = u2 * u3 := Int.mul_comm u3 u2
+    have c42 : u4 * u2 = u2 * u4 := Int.mul_comm u4 u2
+    have c43 : u4 * u3 = u3 * u4 := Int.mul_comm u4 u3
+    omega
+  omega
+
+/-- Theorem 3(4) (two-qubit Hilbert-Schmidt separable ball PPT contradiction):
+    for every negative rational u = u_num / u_den < 0, u^2 + (1 - u)^2 / 3 > 1 / 3. -/
+theorem two_qubit_ppt_negative_eig_contradiction (u_num u_den : Int)
+    (hd : 0 < u_den) (hu : u_num < 0) :
+    u_den * u_den < 3 * (u_num * u_num) + (u_den - u_num) * (u_den - u_num) := by
+  have hsq : 0 < u_num * u_num := by
+    have hneg : 0 < -u_num := by omega
+    have hp : 0 < (-u_num) * (-u_num) := Int.mul_pos hneg hneg
+    have heq : (-u_num) * (-u_num) = u_num * u_num := Int.neg_mul_neg u_num u_num
+    omega
+  have hcross : 0 < u_den * (-u_num) := Int.mul_pos hd (by omega)
+  have hexp : (u_den - u_num) * (u_den - u_num) =
+      u_den * u_den + 2 * (u_den * (-u_num)) + u_num * u_num := by
+    have h1 : u_den - u_num = u_den + (-u_num) := by omega
+    rw [h1, Int.add_mul, Int.mul_add, Int.mul_add]
+    have h2 : (-u_num) * u_den = u_den * (-u_num) := Int.mul_comm (-u_num) u_den
+    have h3 : (-u_num) * (-u_num) = u_num * u_num := Int.neg_mul_neg u_num u_num
+    omega
+  omega
+
+/-- Remark on Theorem 1(3): qutrit d = 3, p = 2/3 < p_c(3) satisfies
+    Delta_CLOCC = (13 - 5 log_2 5)/6 > 1/6 = I/2, certified by 5^5 < 2^12. -/
+theorem qutrit_werner_twothirds_supersat :
+    (5 : Nat) ^ 5 < 2 ^ 12 := by
+  omega
+
 end QuantumDeficit
