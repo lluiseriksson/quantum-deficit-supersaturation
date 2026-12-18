@@ -1,0 +1,65 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip mpmath pytest
+
+      - name: Layer 1 - Zero-float exact-Q verification
+        run: python verify/verify_zero_float.py
+
+      - name: Layer 2 - 50-digit mpmath verification
+        run: python verify/hp_check.py
+
+      - name: Layer 3 - Pytest suite with adversarial controls
+        run: pytest -W error -v
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Layer 4 - Lean 4.36.0 build and axiom audit
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean > axioms.txt
+          cat axioms.txt
+          python3 - << 'PYEOF'
+          txt = open("QuantumDeficit.lean", encoding="utf-8").read()
+          for bad in ["sorry", "admit", "native_decide", "axiom "]:
+              assert bad not in txt, f"Forbidden token {bad} in QuantumDeficit.lean"
+          ax = open("axioms.txt", encoding="utf-8").read()
+          assert "Classical.choice" not in ax, "Unexpected Classical.choice"
+          assert "sorryAx" not in ax, "Unexpected sorryAx"
+          assert ax.count("depends on axioms: [propext, Quot.sound]") == 15, f"Unexpected axiom lines:\n{ax}"
+          print("LEAN_AUDIT_PASS")
+          PYEOF
+
+      - name: Layer 5 - Paper hygiene check
+        run: |
+          python3 - << 'PYEOF'
+          s = open("paper/main.tex", encoding="utf-8").read()
+          assert s.count("\\documentclass") == 1
+          assert "--" not in s
+          assert "\u2014" not in s
+          assert "\u2013" not in s
+          assert "\u00ed" not in s
+          assert "Lluis Eriksson" in s
+          print("PAPER_HYGIENE_PASS")
+          PYEOF

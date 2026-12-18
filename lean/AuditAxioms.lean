@@ -1,0 +1,17 @@
+import QuantumDeficit
+
+#print axioms QuantumDeficit.antisym_michal_excess_arg_gt_one
+#print axioms QuantumDeficit.antisym_excess_arg_strict_mono
+#print axioms QuantumDeficit.antisym_dephasing_rank_identity
+#print axioms QuantumDeficit.reg_ppt_exact_factorization
+#print axioms QuantumDeficit.reg_ppt_tradeoff_all_d
+#print axioms QuantumDeficit.reg_ppt_tradeoff_strict
+#print axioms QuantumDeficit.two_copy_overlap_bounds
+#print axioms QuantumDeficit.werner_holevo_purity_algebra
+#print axioms QuantumDeficit.sym_state_supersat_d_ge_3
+#print axioms QuantumDeficit.two_qubit_sym_supersat_int
+#print axioms QuantumDeficit.bell_diag_c1_and_inflection_certs
+#print axioms QuantumDeficit.bell_diag_vertexB_num_pos
+#print axioms QuantumDeficit.bell_diag_vertexA_num_pos
+#print axioms QuantumDeficit.bell_diag_vertexC_sign_change
+#print axioms QuantumDeficit.random_subspace_concentration_certs
